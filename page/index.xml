@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
     <channel>
-        <title>Pages on Liu Chengtao</title>
+        <title>Pages on Chengtao Liu</title>
         <link>https://sxttrt.github.io/page/</link>
-        <description>Recent content in Pages on Liu Chengtao</description>
+        <description>Recent content in Pages on Chengtao Liu</description>
         <generator>Hugo -- gohugo.io</generator>
         <language>en</language>
         <copyright>刘承韬</copyright>
@@ -13,51 +13,20 @@
         <pubDate>Thu, 05 Feb 2026 00:00:00 +0000</pubDate>
         
         <guid>https://sxttrt.github.io/about-me/</guid>
-        <description>&lt;h2 id=&#34;-greetings-im-chengtao-liu&#34;&gt;👋 Greetings! I&amp;rsquo;m Chengtao Liu
-&lt;/h2&gt;&lt;p&gt;I am an undergraduate student at the School of System Design and Intelligent Manufacturing, &lt;strong&gt;Southern University of Science and Technology (SUSTech)&lt;/strong&gt;, majoring in &lt;strong&gt;Automation&lt;/strong&gt;. My research interests lie at the intersection of &lt;strong&gt;Robotics, Computer Vision, and Reinforcement Learning&lt;/strong&gt;, with a focus on building intelligent systems capable of autonomous perception and decision-making in complex environments.&lt;/p&gt;
-&lt;p&gt;I am a strong proponent of the &amp;ldquo;Full-stack Engineering&amp;rdquo; philosophy. From low-level firmware and electromechanical design to high-level perception algorithms and dynamics simulation, I am committed to bridging the gap between theoretical models and physical execution through hands-on system integration.&lt;/p&gt;
-&lt;h3 id=&#34;-academic--educational-background&#34;&gt;🎓 Academic &amp;amp; Educational Background
-&lt;/h3&gt;&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;Undergraduate&lt;/strong&gt;: Southern University of Science and Technology (SUSTech) · B.Eng. in Automation&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;IELTS&lt;/strong&gt;: &lt;strong&gt;Overall 6.5&lt;/strong&gt; (L: 6.5 / R: 6.5 / W: 6.5 / S: 5.5)&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Academic Performance&lt;/strong&gt;: &lt;strong&gt;GPA 3.55 / 4.0&lt;/strong&gt; (Weighted Average: &lt;strong&gt;86.38/100&lt;/strong&gt;)&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Publications&lt;/strong&gt;: Co-authored the paper &lt;em&gt;&lt;strong&gt;&amp;ldquo;Leveraging LLMs for personalized and manufacturable design generation of multirotor unmanned aerial vehicles,&amp;rdquo;&lt;/strong&gt;&lt;/em&gt; which has been formally accepted by the &lt;strong&gt;13th CIRP Conference on Manufacturing Systems (CIRPe 2025)&lt;/strong&gt;.&lt;/li&gt;
+        <description>&lt;p&gt;I’m Chengtao Liu. My background is in automation at Southern University of Science and Technology (SUSTech). I like to put algorithms on real machines and use the failures I see to guide the next design.&lt;/p&gt;
+&lt;h2 id=&#34;engineering-projects&#34;&gt;Engineering projects
+&lt;/h2&gt;&lt;p&gt;On our &lt;a class=&#34;link&#34; href=&#34;https://sxttrt.github.io/p/llm-uav-custom-design/&#34; &gt;multirotor project&lt;/a&gt;, I built the power modules, including their mechanical structure, electronics and flight control. I also worked on vision-guided assembly and flight testing. The design challenge was to make the modules fit airframes that change with each request.&lt;/p&gt;
+&lt;p&gt;My &lt;a class=&#34;link&#34; href=&#34;https://sxttrt.github.io/p/assembly/&#34; &gt;undergraduate thesis&lt;/a&gt; explored a related problem on a UR5 arm. When the part changes, how can the robot find a grasp that leaves room for assembly?&lt;/p&gt;
+&lt;h2 id=&#34;competitions-and-industry&#34;&gt;Competitions and industry
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;&lt;a class=&#34;link&#34; href=&#34;https://sxttrt.github.io/p/competition-dian/&#34; &gt;Autonomous vehicle&lt;/a&gt; · Provincial First Prize, 2024 NUEDC&lt;/li&gt;
+&lt;li&gt;&lt;a class=&#34;link&#34; href=&#34;https://sxttrt.github.io/p/competition-mei/&#34; &gt;Sustainable tourism&lt;/a&gt; · Honorable Mention, 2025 MCM&lt;/li&gt;
+&lt;li&gt;&lt;a class=&#34;link&#34; href=&#34;https://sxttrt.github.io/p/googoltech-internship/&#34; &gt;PCB drilling and motion control&lt;/a&gt; · Googoltech internship&lt;/li&gt;
 &lt;/ul&gt;
-&lt;h3 id=&#34;-core-research--project-experience&#34;&gt;🔍 Core Research &amp;amp; Project Experience
-&lt;/h3&gt;&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;Autonomous UAV Systems&lt;/strong&gt;: Explored LLM-driven automated frame generation and customized manufacturing. Led the redesign of flight control communication protocols and dual-loop PID controller architectures, significantly enhancing flight stability and system scalability.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Robotic Perception &amp;amp; Control&lt;/strong&gt;:
-&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;Voice-Controlled Robotics&lt;/strong&gt;: Integrated speech recognition, &lt;strong&gt;YOLOv8&lt;/strong&gt; object detection, and &lt;strong&gt;GRCNN&lt;/strong&gt; grasp planning to achieve closed-loop automated tool grasping in cluttered environments.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Gen3-lite Painting System&lt;/strong&gt;: Engineered an image-driven painting robot utilizing Jacobian Transpose-based control and force feedback to achieve high-precision trajectory tracking and uniform line strokes.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Reinforcement Learning (RL) &amp;amp; Simulation&lt;/strong&gt;: Deployed &lt;strong&gt;PPO algorithms&lt;/strong&gt; within the &lt;strong&gt;Isaac Gym&lt;/strong&gt; parallel simulation environment. Established a hierarchical training pipeline (Balance - Gait Stability - Terrain Adaptation), enabling bipedal robots to walk adaptively on unstructured terrains such as slopes and gravel.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h3 id=&#34;-honors--internships&#34;&gt;🏆 Honors &amp;amp; Internships
-&lt;/h3&gt;&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;1st Prize&lt;/strong&gt;, 2024 National Undergraduate Electronics Design Contest (NUEDC), Guangdong Division.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Honorable Mention&lt;/strong&gt;, 2025 Mathematical Contest in Modeling (MCM/ICM).&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Internship at Googol Technology (Googoltech)&lt;/strong&gt;: Collaborated on the full-cycle development of a 3-axis PCB drilling system, encompassing electrical integration and precision servo tuning.&lt;/li&gt;
-&lt;/ul&gt;
-&lt;h3 id=&#34;-technical-toolkit&#34;&gt;🛠️ Technical Toolkit
-&lt;/h3&gt;&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;Software &amp;amp; Algorithms&lt;/strong&gt;: Python, MATLAB, PyTorch, ROS, OpenCV, Simulink&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Hardware &amp;amp; Control&lt;/strong&gt;: STM32, TI MSPM0, Arduino, Servo Tuning (DriverStudio), PLC (ST Language)&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Mechanical Design&lt;/strong&gt;: SolidWorks, 3D Printing (Bambu Lab), Topology Optimization (Altair Inspire)&lt;/li&gt;
-&lt;/ul&gt;
-&lt;hr&gt;
-&lt;h3 id=&#34;-connect-with-me&#34;&gt;📬 Connect with Me
-&lt;/h3&gt;&lt;ul&gt;
-&lt;li&gt;&lt;strong&gt;Email&lt;/strong&gt;: &lt;a class=&#34;link&#34; href=&#34;mailto:12212708@mail.sustech.edu.cn&#34; &gt;12212708@mail.sustech.edu.cn&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;GitHub&lt;/strong&gt;: &lt;a class=&#34;link&#34; href=&#34;https://github.com/sxttrt&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
-    &gt;sxttrt&lt;/a&gt;&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Bilibili&lt;/strong&gt;: &lt;a class=&#34;link&#34; href=&#34;https://space.bilibili.com/499786362&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
-    &gt;Project Demonstrations&lt;/a&gt;&lt;/li&gt;
-&lt;/ul&gt;
-&lt;blockquote&gt;
-&lt;p&gt;&amp;ldquo;The best way to predict the future is to invent it.&amp;rdquo;&lt;/p&gt;
-&lt;/blockquote&gt;
+&lt;h2 id=&#34;contact&#34;&gt;Contact
+&lt;/h2&gt;&lt;p&gt;&lt;a class=&#34;link&#34; href=&#34;mailto:12212708@mail.sustech.edu.cn&#34; &gt;12212708@mail.sustech.edu.cn&lt;/a&gt; · &lt;a class=&#34;link&#34; href=&#34;https://github.com/sxttrt&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;GitHub&lt;/a&gt; · &lt;a class=&#34;link&#34; href=&#34;https://space.bilibili.com/499786362&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;Bilibili&lt;/a&gt;&lt;/p&gt;
 </description>
         </item>
         <item>

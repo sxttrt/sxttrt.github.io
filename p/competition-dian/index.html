@@ -6,15 +6,18 @@
 
 <link rel='canonical' href='https://sxttrt.github.io/p/competition-dian/'>
 
-<link rel="stylesheet" href="/scss/style.min.c91073e1bef24baf3131464aee14e30bb1335275cee51563e55fb2a5e03eca69.css"><meta property='og:title' content="2024 NUEDC Problem H: Autonomous Driving Vehicle (Provincial First Prize)">
+<link rel="stylesheet" href="/scss/style.min.0304c6baf04e01a8fe70693791cb744d56a3578a3120a8796cefc66825aa39c7.css"><meta property='og:title' content="2024 NUEDC Problem H: Autonomous Driving Vehicle (Provincial First Prize)">
 <meta property='og:description' content="Detailed report of the Provincial First Prize project for Problem H (Autonomous Driving Vehicle) in the 2024 National Undergraduate Electronic Design Contest (Guangdong Division), featuring system architecture, core algorithms, demo videos, and open-source code.">
 <meta property='og:url' content='https://sxttrt.github.io/p/competition-dian/'>
-<meta property='og:site_name' content='Liu Chengtao'>
+<meta property='og:site_name' content='Chengtao Liu'>
 <meta property='og:type' content='article'><meta property='article:section' content='Post' /><meta property='article:published_time' content='2024-12-10T00:00:00&#43;00:00'/><meta property='article:modified_time' content='2024-12-10T00:00:00&#43;00:00'/><meta property='og:image' content='https://sxttrt.github.io/competition/fengmian.png' />
 <meta name="twitter:title" content="2024 NUEDC Problem H: Autonomous Driving Vehicle (Provincial First Prize)">
 <meta name="twitter:description" content="Detailed report of the Provincial First Prize project for Problem H (Autonomous Driving Vehicle) in the 2024 National Undergraduate Electronic Design Contest (Guangdong Division), featuring system architecture, core algorithms, demo videos, and open-source code."><meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content='https://sxttrt.github.io/competition/fengmian.png' />
     <link rel="shortcut icon" href="/favicon.ico" />
+
+  
+
 
     </head>
     <body class="
@@ -59,7 +62,7 @@
                     
                     
                         
-                        <img src="/img/avatar_hu_4180be05c8c2e7f3.png" width="300"
+                        <img src="/img/avatar_hu2071873778164182045.png" width="300"
                             height="300" class="site-logo" loading="lazy" alt="Avatar">
                     
                 
@@ -70,8 +73,8 @@
         
         
         <div class="site-meta">
-            <h1 class="site-name"><a href="/">Liu Chengtao</a></h1>
-            <h2 class="site-description">Liu Chengtao | Undergraduate Works</h2>
+            <h1 class="site-name"><a href="/">Chengtao Liu</a></h1>
+            <h2 class="site-description">Chengtao Liu | Undergraduate Works</h2>
         </div>
     </header><ol class="menu-social">
             
@@ -432,50 +435,50 @@
 <h2 id="iv-system-architecture">IV. System Architecture
 </h2><h3 id="1-hardware-architecture">1. Hardware Architecture
 </h3><div class="table-wrapper"><table>
-  <thead>
-      <tr>
-          <th style="text-align: left">Module Category</th>
-          <th style="text-align: left">Selected Components</th>
-          <th style="text-align: left">Functional Role (Requirements Mapping)</th>
-      </tr>
-  </thead>
-  <tbody>
-      <tr>
-          <td style="text-align: left"><strong>Main Controller</strong></td>
-          <td style="text-align: left">TI MSPM0G3507 (16-bit, 80MHz)</td>
-          <td style="text-align: left">Task scheduling, path calculation, and PID control (Mandatory per Problem H Note 1).</td>
-      </tr>
-      <tr>
-          <td style="text-align: left"><strong>Path Recognition</strong></td>
-          <td style="text-align: left">8-way IR Line-tracking Sensors</td>
-          <td style="text-align: left">Detects the black path and calculates lateral error (Black arc path detection).</td>
-      </tr>
-      <tr>
-          <td style="text-align: left"><strong>Attitude Sensing</strong></td>
-          <td style="text-align: left">ICM-20602 9-axis IMU</td>
-          <td style="text-align: left">Captures Roll/Pitch/Yaw to prevent tail-flicking during high-speed arc turns.</td>
-      </tr>
-      <tr>
-          <td style="text-align: left"><strong>Speed/Positioning</strong></td>
-          <td style="text-align: left">Hall Encoders (100 pulses/rev)</td>
-          <td style="text-align: left">Measures motor RPM and travel distance for precise parking.</td>
-      </tr>
-      <tr>
-          <td style="text-align: left"><strong>Motor Driver</strong></td>
-          <td style="text-align: left">TB6612FNG Module</td>
-          <td style="text-align: left">Drives DC motors with PWM-based speed regulation for dynamic path transitions.</td>
-      </tr>
-      <tr>
-          <td style="text-align: left"><strong>HMI</strong></td>
-          <td style="text-align: left">0.96-inch OLED + 3-way Buttons</td>
-          <td style="text-align: left">Displays task modes/parameters and supports manual task switching.</td>
-      </tr>
-      <tr>
-          <td style="text-align: left"><strong>Power Supply</strong></td>
-          <td style="text-align: left">11.1V Lithium Battery (2200mAh)</td>
-          <td style="text-align: left">Ensures ≥1 hour of runtime for multiple testing rounds (Problem H Note 6).</td>
-      </tr>
-  </tbody>
+<thead>
+<tr>
+<th style="text-align:left">Module Category</th>
+<th style="text-align:left">Selected Components</th>
+<th style="text-align:left">Functional Role (Requirements Mapping)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>Main Controller</strong></td>
+<td style="text-align:left">TI MSPM0G3507 (16-bit, 80MHz)</td>
+<td style="text-align:left">Task scheduling, path calculation, and PID control (Mandatory per Problem H Note 1).</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Path Recognition</strong></td>
+<td style="text-align:left">8-way IR Line-tracking Sensors</td>
+<td style="text-align:left">Detects the black path and calculates lateral error (Black arc path detection).</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Attitude Sensing</strong></td>
+<td style="text-align:left">ICM-20602 9-axis IMU</td>
+<td style="text-align:left">Captures Roll/Pitch/Yaw to prevent tail-flicking during high-speed arc turns.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Speed/Positioning</strong></td>
+<td style="text-align:left">Hall Encoders (100 pulses/rev)</td>
+<td style="text-align:left">Measures motor RPM and travel distance for precise parking.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Motor Driver</strong></td>
+<td style="text-align:left">TB6612FNG Module</td>
+<td style="text-align:left">Drives DC motors with PWM-based speed regulation for dynamic path transitions.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>HMI</strong></td>
+<td style="text-align:left">0.96-inch OLED + 3-way Buttons</td>
+<td style="text-align:left">Displays task modes/parameters and supports manual task switching.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Power Supply</strong></td>
+<td style="text-align:left">11.1V Lithium Battery (2200mAh)</td>
+<td style="text-align:left">Ensures ≥1 hour of runtime for multiple testing rounds (Problem H Note 6).</td>
+</tr>
+</tbody>
 </table></div>
 <h3 id="2-software-architecture-timing-and-logic">2. Software Architecture (Timing and Logic)
 </h3><h4 id="1-core-control-framework-main-loop-state-machine--timer-interrupt-synergy">(1) Core Control Framework: &ldquo;Main Loop State Machine + Timer Interrupt&rdquo; Synergy
@@ -500,40 +503,40 @@
 </ul>
 <h4 id="2-task-logic-and-control-strategy-mapping">(2) Task Logic and Control Strategy Mapping
 </h4><div class="table-wrapper"><table>
-  <thead>
-      <tr>
-          <th style="text-align: left">Task No.</th>
-          <th style="text-align: left">Functionality (Problem H)</th>
-          <th style="text-align: left">Core Control Strategy</th>
-          <th style="text-align: left">Module Dependency</th>
-      </tr>
-  </thead>
-  <tbody>
-      <tr>
-          <td style="text-align: left"><strong>Task 1</strong></td>
-          <td style="text-align: left">A→B Auto Drive + Parking</td>
-          <td style="text-align: left">Basic line-tracking (IR error correction) + Pre-deceleration logic (speed reduction near Point B for parking accuracy).</td>
-          <td style="text-align: left">Main Loop (Task Switch) + Timer (PID Control)</td>
-      </tr>
-      <tr>
-          <td style="text-align: left"><strong>Task 2</strong></td>
-          <td style="text-align: left">A→B→C→D→A Full Path</td>
-          <td style="text-align: left">Pose fusion (Encoder distance + IR deviation) + Audio-visual alerts at waypoints (B/C/D).</td>
-          <td style="text-align: left">Main Loop (Status) + Timer (Data Acq)</td>
-      </tr>
-      <tr>
-          <td style="text-align: left"><strong>Task 3</strong></td>
-          <td style="text-align: left">A→C→B→D→A Complex Path</td>
-          <td style="text-align: left">Path node pre-storage (recording waypoint coordinates) + Steering timing control (pre-calculating turn angles before reaching nodes).</td>
-          <td style="text-align: left">Main Loop (Parameters) + Timer (PID Steering)</td>
-      </tr>
-      <tr>
-          <td style="text-align: left"><strong>Task 4</strong></td>
-          <td style="text-align: left">4-Lap Continuous Driving</td>
-          <td style="text-align: left">Voltage compensation (preventing RPM drift as battery levels drop) + Iterative optimization (fine-tuning path error parameters per lap).</td>
-          <td style="text-align: left">Main Loop (Monitoring) + Timer (High-freq PID)</td>
-      </tr>
-  </tbody>
+<thead>
+<tr>
+<th style="text-align:left">Task No.</th>
+<th style="text-align:left">Functionality (Problem H)</th>
+<th style="text-align:left">Core Control Strategy</th>
+<th style="text-align:left">Module Dependency</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>Task 1</strong></td>
+<td style="text-align:left">A→B Auto Drive + Parking</td>
+<td style="text-align:left">Basic line-tracking (IR error correction) + Pre-deceleration logic (speed reduction near Point B for parking accuracy).</td>
+<td style="text-align:left">Main Loop (Task Switch) + Timer (PID Control)</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Task 2</strong></td>
+<td style="text-align:left">A→B→C→D→A Full Path</td>
+<td style="text-align:left">Pose fusion (Encoder distance + IR deviation) + Audio-visual alerts at waypoints (B/C/D).</td>
+<td style="text-align:left">Main Loop (Status) + Timer (Data Acq)</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Task 3</strong></td>
+<td style="text-align:left">A→C→B→D→A Complex Path</td>
+<td style="text-align:left">Path node pre-storage (recording waypoint coordinates) + Steering timing control (pre-calculating turn angles before reaching nodes).</td>
+<td style="text-align:left">Main Loop (Parameters) + Timer (PID Steering)</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Task 4</strong></td>
+<td style="text-align:left">4-Lap Continuous Driving</td>
+<td style="text-align:left">Voltage compensation (preventing RPM drift as battery levels drop) + Iterative optimization (fine-tuning path error parameters per lap).</td>
+<td style="text-align:left">Main Loop (Monitoring) + Timer (High-freq PID)</td>
+</tr>
+</tbody>
 </table></div>
 
 </section>

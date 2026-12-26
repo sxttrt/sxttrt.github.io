@@ -3,7 +3,7 @@
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://sxttrt.github.io/zh-cn/</loc>
-    <lastmod>2026-02-05T00:00:00+00:00</lastmod>
+    <lastmod>2026-05-08T00:00:00+00:00</lastmod>
     <xhtml:link
                 rel="alternate"
                 hreflang="en"
@@ -14,6 +14,48 @@
                 hreflang="zh-cn"
                 href="https://sxttrt.github.io/zh-cn/"
                 />
+  </url><url>
+    <loc>https://sxttrt.github.io/zh-cn/categories/</loc>
+    <lastmod>2026-05-08T00:00:00+00:00</lastmod>
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="https://sxttrt.github.io/categories/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="zh-cn"
+                href="https://sxttrt.github.io/zh-cn/categories/"
+                />
+  </url><url>
+    <loc>https://sxttrt.github.io/zh-cn/post/</loc>
+    <lastmod>2026-05-08T00:00:00+00:00</lastmod>
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="https://sxttrt.github.io/post/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="zh-cn"
+                href="https://sxttrt.github.io/zh-cn/post/"
+                />
+  </url><url>
+    <loc>https://sxttrt.github.io/zh-cn/p/assembly/</loc>
+    <lastmod>2026-05-08T00:00:00+00:00</lastmod>
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="https://sxttrt.github.io/p/assembly/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="zh-cn"
+                href="https://sxttrt.github.io/zh-cn/p/assembly/"
+                />
+  </url><url>
+    <loc>https://sxttrt.github.io/zh-cn/categories/%E9%A1%B9%E7%9B%AE%E6%88%90%E6%9E%9C/</loc>
+    <lastmod>2026-05-08T00:00:00+00:00</lastmod>
   </url><url>
     <loc>https://sxttrt.github.io/zh-cn/page/</loc>
     <lastmod>2026-02-05T00:00:00+00:00</lastmod>
@@ -26,19 +68,6 @@
                 rel="alternate"
                 hreflang="zh-cn"
                 href="https://sxttrt.github.io/zh-cn/page/"
-                />
-  </url><url>
-    <loc>https://sxttrt.github.io/zh-cn/post/</loc>
-    <lastmod>2026-02-05T00:00:00+00:00</lastmod>
-    <xhtml:link
-                rel="alternate"
-                hreflang="en"
-                href="https://sxttrt.github.io/post/"
-                />
-    <xhtml:link
-                rel="alternate"
-                hreflang="zh-cn"
-                href="https://sxttrt.github.io/zh-cn/post/"
                 />
   </url><url>
     <loc>https://sxttrt.github.io/zh-cn/%E5%85%B3%E4%BA%8E%E6%88%91/</loc>
@@ -80,19 +109,6 @@
                 href="https://sxttrt.github.io/zh-cn/p/%E9%A1%B9%E7%9B%AE%E6%A1%A3%E6%A1%88/"
                 />
   </url><url>
-    <loc>https://sxttrt.github.io/zh-cn/categories/</loc>
-    <lastmod>2025-08-19T00:00:00+00:00</lastmod>
-    <xhtml:link
-                rel="alternate"
-                hreflang="en"
-                href="https://sxttrt.github.io/categories/"
-                />
-    <xhtml:link
-                rel="alternate"
-                hreflang="zh-cn"
-                href="https://sxttrt.github.io/zh-cn/categories/"
-                />
-  </url><url>
     <loc>https://sxttrt.github.io/zh-cn/p/googoltech-internship/</loc>
     <lastmod>2025-08-19T00:00:00+00:00</lastmod>
     <xhtml:link
@@ -121,9 +137,6 @@
                 hreflang="zh-cn"
                 href="https://sxttrt.github.io/zh-cn/p/rl-control-project/"
                 />
-  </url><url>
-    <loc>https://sxttrt.github.io/zh-cn/categories/%E9%A1%B9%E7%9B%AE%E6%88%90%E6%9E%9C/</loc>
-    <lastmod>2025-06-20T00:00:00+00:00</lastmod>
   </url><url>
     <loc>https://sxttrt.github.io/zh-cn/p/llm-uav-custom-design/</loc>
     <lastmod>2025-06-05T00:00:00+00:00</lastmod>

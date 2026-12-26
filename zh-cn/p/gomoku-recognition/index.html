@@ -6,7 +6,7 @@
 
 <link rel='canonical' href='https://sxttrt.github.io/zh-cn/p/gomoku-recognition/'>
 
-<link rel="stylesheet" href="/scss/style.min.c91073e1bef24baf3131464aee14e30bb1335275cee51563e55fb2a5e03eca69.css"><meta property='og:title' content="基于传统图像处理的五子棋识别与预测系统">
+<link rel="stylesheet" href="/scss/style.min.0304c6baf04e01a8fe70693791cb744d56a3578a3120a8796cefc66825aa39c7.css"><meta property='og:title' content="基于传统图像处理的五子棋识别与预测系统">
 <meta property='og:description' content="五子棋识别与预测系统，含高斯滤波/Canny/霍夫变换识别、HSV棋子分类、棋型分数预测及UI界面开发（兼容标准/手绘棋盘）">
 <meta property='og:url' content='https://sxttrt.github.io/zh-cn/p/gomoku-recognition/'>
 <meta property='og:site_name' content='刘承韬'>
@@ -15,6 +15,9 @@
 <meta name="twitter:description" content="五子棋识别与预测系统，含高斯滤波/Canny/霍夫变换识别、HSV棋子分类、棋型分数预测及UI界面开发（兼容标准/手绘棋盘）"><meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content='https://sxttrt.github.io/gomoku/fengmian.png' />
     <link rel="shortcut icon" href="/favicon.ico" />
+
+  
+
 
     </head>
     <body class="
@@ -59,7 +62,7 @@
                     
                     
                         
-                        <img src="/img/avatar_hu_4180be05c8c2e7f3.png" width="300"
+                        <img src="/img/avatar_hu2071873778164182045.png" width="300"
                             height="300" class="site-logo" loading="lazy" alt="Avatar">
                     
                 
@@ -71,7 +74,7 @@
         
         <div class="site-meta">
             <h1 class="site-name"><a href="/zh-cn">刘承韬</a></h1>
-            <h2 class="site-description">Liu Chengtao | Undergraduate Works</h2>
+            <h2 class="site-description">Chengtao Liu | Undergraduate Works</h2>
         </div>
     </header><ol class="menu-social">
             
@@ -398,38 +401,38 @@
     
     <h2 id="一项目核心信息">一、项目核心信息
 </h2><div class="table-wrapper"><table>
-  <thead>
-      <tr>
-          <th>信息类别</th>
-          <th>具体内容</th>
-      </tr>
-  </thead>
-  <tbody>
-      <tr>
-          <td><strong>项目名称</strong></td>
-          <td>基于传统图像处理的五子棋识别与预测系统</td>
-      </tr>
-      <tr>
-          <td><strong>负责角色</strong></td>
-          <td>项目负责人</td>
-      </tr>
-      <tr>
-          <td><strong>项目周期</strong></td>
-          <td>2024年10月-2024年12月</td>
-      </tr>
-      <tr>
-          <td><strong>核心成员</strong></td>
-          <td>刘承韬（本人）、吴嘉铭、吴丰扬、万文博</td>
-      </tr>
-      <tr>
-          <td><strong>核心任务</strong></td>
-          <td>1. 标准/手绘棋盘识别与棋子分类<br>2. 棋盘状态建模与坐标归一化<br>3. 智能落子预测与胜负判断<br>4. 交互式UI界面开发</td>
-      </tr>
-      <tr>
-          <td><strong>关键工具</strong></td>
-          <td>OpenCV（图像处理）、Python（核心逻辑）、Tkinter（UI开发）、NumPy（数据计算）</td>
-      </tr>
-  </tbody>
+<thead>
+<tr>
+<th>信息类别</th>
+<th>具体内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>项目名称</strong></td>
+<td>基于传统图像处理的五子棋识别与预测系统</td>
+</tr>
+<tr>
+<td><strong>负责角色</strong></td>
+<td>项目负责人</td>
+</tr>
+<tr>
+<td><strong>项目周期</strong></td>
+<td>2024年10月-2024年12月</td>
+</tr>
+<tr>
+<td><strong>核心成员</strong></td>
+<td>刘承韬（本人）、吴嘉铭、吴丰扬、万文博</td>
+</tr>
+<tr>
+<td><strong>核心任务</strong></td>
+<td>1. 标准/手绘棋盘识别与棋子分类<br>2. 棋盘状态建模与坐标归一化<br>3. 智能落子预测与胜负判断<br>4. 交互式UI界面开发</td>
+</tr>
+<tr>
+<td><strong>关键工具</strong></td>
+<td>OpenCV（图像处理）、Python（核心逻辑）、Tkinter（UI开发）、NumPy（数据计算）</td>
+</tr>
+</tbody>
 </table></div>
 <h2 id="二项目背景与目标">二、项目背景与目标
 </h2><h3 id="1-项目背景">1. 项目背景
@@ -525,40 +528,40 @@
 </h5><ul>
 <li><strong>基础分数定义</strong>：参考文档中“valueModel”模型，预设典型棋型分数（核心分数逻辑源自报告代码）：
 <div class="table-wrapper"><table>
-  <thead>
-      <tr>
-          <th>棋型</th>
-          <th>定义（以黑棋“X”为例）</th>
-          <th>分数</th>
-      </tr>
-  </thead>
-  <tbody>
-      <tr>
-          <td>活四</td>
-          <td>“XXXX ”或“ XXXX”（两端空位）</td>
-          <td>1000</td>
-      </tr>
-      <tr>
-          <td>死四</td>
-          <td>“XXXXO”或“OXXXX”（一端被挡）</td>
-          <td>500</td>
-      </tr>
-      <tr>
-          <td>活三</td>
-          <td>“XXX  ”或“ XXX ”（两端空位）</td>
-          <td>300</td>
-      </tr>
-      <tr>
-          <td>死三</td>
-          <td>“XXXO ”或“ OXXX ”（一端被挡）</td>
-          <td>150</td>
-      </tr>
-      <tr>
-          <td>活二</td>
-          <td>“XX   ”或“ XX  ”（两端空位）</td>
-          <td>100</td>
-      </tr>
-  </tbody>
+<thead>
+<tr>
+<th>棋型</th>
+<th>定义（以黑棋“X”为例）</th>
+<th>分数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>活四</td>
+<td>“XXXX ”或“ XXXX”（两端空位）</td>
+<td>1000</td>
+</tr>
+<tr>
+<td>死四</td>
+<td>“XXXXO”或“OXXXX”（一端被挡）</td>
+<td>500</td>
+</tr>
+<tr>
+<td>活三</td>
+<td>“XXX  ”或“ XXX ”（两端空位）</td>
+<td>300</td>
+</tr>
+<tr>
+<td>死三</td>
+<td>“XXXO ”或“ OXXX ”（一端被挡）</td>
+<td>150</td>
+</tr>
+<tr>
+<td>活二</td>
+<td>“XX   ”或“ XX  ”（两端空位）</td>
+<td>100</td>
+</tr>
+</tbody>
 </table></div>
 </li>
 <li><strong>全方向分数累加</strong>：通过<code>value_all</code>函数计算四个方向的基础分数，公式如下（源自报告关键代码）：<br>
@@ -690,6 +693,25 @@
             
                 
 <article class="has-image">
+    <a href="/zh-cn/p/assembly/">
+        
+        
+            <div class="article-image">
+                
+                    <img src="/assembly.svg" loading="lazy" data-key="assembly" data-hash="/assembly.svg"/>
+                
+            </div>
+        
+
+        <div class="article-details">
+            <h2 class="article-title">多变种零件的机器人装配决策</h2>
+        </div>
+    </a>
+</article>
+
+            
+                
+<article class="has-image">
     <a href="/zh-cn/p/rl-control-project/">
         
         
@@ -759,25 +781,6 @@
 
         <div class="article-details">
             <h2 class="article-title">声控协作式机器人系统设计与实现</h2>
-        </div>
-    </a>
-</article>
-
-            
-                
-<article class="has-image">
-    <a href="/zh-cn/p/ai-research/">
-        
-        
-            <div class="article-image">
-                
-                    <img src="/ai/fengmian.png" loading="lazy" data-key="ai-research" data-hash="/ai/fengmian.png"/>
-                
-            </div>
-        
-
-        <div class="article-details">
-            <h2 class="article-title">基于传统机器学习算法的分类与图像处理研究</h2>
         </div>
     </a>
 </article>
