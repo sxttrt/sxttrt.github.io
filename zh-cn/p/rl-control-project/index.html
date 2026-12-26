@@ -1,430 +1,29 @@
-<!DOCTYPE html>
-<html lang="zh-cn" dir="ltr">
-    <head><meta charset='utf-8'>
-<meta name='viewport' content='width=device-width, initial-scale=1'><meta name='description' content="强化学习项目完整记录，含倒立摆LQR控制与REINFORCE控制、双足机器人PPO训练体系搭建及复杂地形自适应行走">
-<title>基于强化学习的倒立摆控制与双足机器人系统构建</title>
-
-<link rel='canonical' href='https://sxttrt.github.io/zh-cn/p/rl-control-project/'>
-
-<link rel="stylesheet" href="/scss/style.min.0304c6baf04e01a8fe70693791cb744d56a3578a3120a8796cefc66825aa39c7.css"><meta property='og:title' content="基于强化学习的倒立摆控制与双足机器人系统构建">
-<meta property='og:description' content="强化学习项目完整记录，含倒立摆LQR控制与REINFORCE控制、双足机器人PPO训练体系搭建及复杂地形自适应行走">
-<meta property='og:url' content='https://sxttrt.github.io/zh-cn/p/rl-control-project/'>
-<meta property='og:site_name' content='刘承韬'>
-<meta property='og:type' content='article'><meta property='article:section' content='Post' /><meta property='article:published_time' content='2025-06-20T00:00:00&#43;00:00'/><meta property='article:modified_time' content='2025-06-20T00:00:00&#43;00:00'/><meta property='og:image' content='https://sxttrt.github.io/RL/fengmian.png' />
-<meta name="twitter:title" content="基于强化学习的倒立摆控制与双足机器人系统构建">
-<meta name="twitter:description" content="强化学习项目完整记录，含倒立摆LQR控制与REINFORCE控制、双足机器人PPO训练体系搭建及复杂地形自适应行走"><meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:image" content='https://sxttrt.github.io/RL/fengmian.png' />
-    <link rel="shortcut icon" href="/favicon.ico" />
-
-  
-
-
-    </head>
-    <body class="
-    article-page
-    ">
-    <script>
-        (function() {
-            const colorSchemeKey = 'StackColorScheme';
-            if(!localStorage.getItem(colorSchemeKey)){
-                localStorage.setItem(colorSchemeKey, "auto");
-            }
-        })();
-    </script><script>
-    (function() {
-        const colorSchemeKey = 'StackColorScheme';
-        const colorSchemeItem = localStorage.getItem(colorSchemeKey);
-        const supportDarkMode = window.matchMedia('(prefers-color-scheme: dark)').matches === true;
-
-        if (colorSchemeItem == 'dark' || colorSchemeItem === 'auto' && supportDarkMode) {
-            
-
-            document.documentElement.dataset.scheme = 'dark';
-        } else {
-            document.documentElement.dataset.scheme = 'light';
-        }
-    })();
-</script>
-<div class="container main-container flex on-phone--column extended"><aside class="sidebar left-sidebar sticky ">
-    <button class="hamburger hamburger--spin" type="button" id="toggle-menu" aria-label="切换菜单">
-        <span class="hamburger-box">
-            <span class="hamburger-inner"></span>
-        </span>
-    </button>
-
-    <header>
-        
-            
-            <figure class="site-avatar">
-                <a href="/zh-cn/">
-                
-                    
-                    
-                    
-                        
-                        <img src="/img/avatar_hu2071873778164182045.png" width="300"
-                            height="300" class="site-logo" loading="lazy" alt="Avatar">
-                    
-                
-                </a>
-                
-            </figure>
-            
-        
-        
-        <div class="site-meta">
-            <h1 class="site-name"><a href="/zh-cn">刘承韬</a></h1>
-            <h2 class="site-description">Chengtao Liu | Undergraduate Works</h2>
-        </div>
-    </header><ol class="menu-social">
-            
-                <li>
-                    <a 
-                        href='https://space.bilibili.com/499786362?spm_id_from=333.1007.0.0'
-                        target="_blank"
-                        title="Bilibili"
-                        rel="me"
-                    >
-                        
-                        
-                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.0.0-beta2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) --><path d="M488.6 104.1C505.3 122.2 513 143.8 511.9 169.8V372.2C511.5 398.6 502.7 420.3 485.4 437.3C468.2 454.3 446.3 463.2 419.9 464H92.02C65.57 463.2 43.81 454.2 26.74 436.8C9.682 419.4 .7667 396.5 0 368.2V169.8C.7667 143.8 9.682 122.2 26.74 104.1C43.81 87.75 65.57 78.77 92.02 78H121.4L96.05 52.19C90.3 46.46 87.42 39.19 87.42 30.4C87.42 21.6 90.3 14.34 96.05 8.603C101.8 2.868 109.1 0 117.9 0C126.7 0 134 2.868 139.8 8.603L213.1 78H301.1L375.6 8.603C381.7 2.868 389.2 0 398 0C406.8 0 414.1 2.868 419.9 8.603C425.6 14.34 428.5 21.6 428.5 30.4C428.5 39.19 425.6 46.46 419.9 52.19L394.6 78L423.9 78C450.3 78.77 471.9 87.75 488.6 104.1H488.6zM449.8 173.8C449.4 164.2 446.1 156.4 439.1 150.3C433.9 144.2 425.1 140.9 416.4 140.5H96.05C86.46 140.9 78.6 144.2 72.47 150.3C66.33 156.4 63.07 164.2 62.69 173.8V368.2C62.69 377.4 65.95 385.2 72.47 391.7C78.99 398.2 86.85 401.5 96.05 401.5H416.4C425.6 401.5 433.4 398.2 439.7 391.7C446 385.2 449.4 377.4 449.8 368.2L449.8 173.8zM185.5 216.5C191.8 222.8 195.2 230.6 195.6 239.7V273C195.2 282.2 191.9 289.9 185.8 296.2C179.6 302.5 171.8 305.7 162.2 305.7C152.6 305.7 144.7 302.5 138.6 296.2C132.5 289.9 129.2 282.2 128.8 273V239.7C129.2 230.6 132.6 222.8 138.9 216.5C145.2 210.2 152.1 206.9 162.2 206.5C171.4 206.9 179.2 210.2 185.5 216.5H185.5zM377 216.5C383.3 222.8 386.7 230.6 387.1 239.7V273C386.7 282.2 383.4 289.9 377.3 296.2C371.2 302.5 363.3 305.7 353.7 305.7C344.1 305.7 336.3 302.5 330.1 296.2C323.1 289.9 320.7 282.2 320.4 273V239.7C320.7 230.6 324.1 222.8 330.4 216.5C336.7 210.2 344.5 206.9 353.7 206.5C362.9 206.9 370.7 210.2 377 216.5H377z"/></svg>
-                        
-                    </a>
-                </li>
-            
-                <li>
-                    <a 
-                        href='https://github.com/sxttrt'
-                        target="_blank"
-                        title="GitHub"
-                        rel="me"
-                    >
-                        
-                        
-                            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-brand-github" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
-  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
-  <path d="M9 19c-4.3 1.4 -4.3 -2.5 -6 -3m12 5v-3.5c0 -1 .1 -1.4 -.5 -2c2.8 -.3 5.5 -1.4 5.5 -6a4.6 4.6 0 0 0 -1.3 -3.2a4.2 4.2 0 0 0 -.1 -3.2s-1.1 -.3 -3.5 1.3a12.3 12.3 0 0 0 -6.2 0c-2.4 -1.6 -3.5 -1.3 -3.5 -1.3a4.2 4.2 0 0 0 -.1 3.2a4.6 4.6 0 0 0 -1.3 3.2c0 4.6 2.7 5.7 5.5 6c-.6 .6 -.6 1.2 -.5 2v3.5" />
-</svg>
+<!doctype html>
+<html lang="zh-cn"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>基于强化学习的倒立摆控制与双足机器人系统构建 · 刘承韬</title>
+<meta name="description" content="强化学习项目完整记录，含倒立摆LQR控制与REINFORCE控制、双足机器人PPO训练体系搭建及复杂地形自适应行走">
+<link rel="canonical" href="https://sxttrt.github.io/zh-cn/p/rl-control-project/">
+<link rel="alternate" hreflang="en" href="https://sxttrt.github.io/p/rl-control-project/"><link rel="alternate" hreflang="zh-cn" href="https://sxttrt.github.io/zh-cn/p/rl-control-project/">
+<link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/folio.css">
+</head><body>
 
 
 
-                        
-                    </a>
-                </li>
-            
-        </ol><ol class="menu" id="main-menu">
-        
-        
-        
-        <li >
-            <a href='/zh-cn/' >
-                
-                
-                
-                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-home" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
-  <path stroke="none" d="M0 0h24v24H0z"/>
-  <polyline points="5 12 3 12 12 3 21 12 19 12" />
-  <path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7" />
-  <path d="M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6" />
-</svg>
 
+<div class="reader">
+<nav class="top"><a href="/zh-cn/#work">← 全部项目</a>
+<a href="/p/rl-control-project/">English</a></nav>
+<main class="paper" id="start">
+<small>运动控制 · 2025.06</small>
+<h1>倒立摆平衡与双足行走</h1>
+<a href="/RL/%e5%9b%be6.png" class="photo"><img src="/RL/%e5%9b%be6.png" alt="基于强化学习的倒立摆控制与双足机器人系统构建"></a>
+<dl><dt>我的工作</dt><dd>我参与了倒立摆控制和双足机器人仿真项目，团队比较了 LQR 和 REINFORCE，并用 PPO 训练步态。</dd><dt>项目结果</dt><dd>完成倒立摆平衡实验和双足行走仿真，记录了不同地形下的表现。</dd></dl>
 
-
-                
-                <span>主页</span>
-            </a>
-        </li>
-        
-        
-        <li >
-            <a href='/zh-cn/%E5%85%B3%E4%BA%8E%E6%88%91/' >
-                
-                
-                
-                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-user" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
-  <path stroke="none" d="M0 0h24v24H0z"/>
-  <circle cx="12" cy="7" r="4" />
-  <path d="M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2" />
-</svg>
-
-
-
-                
-                <span>关于我</span>
-            </a>
-        </li>
-        
-        
-        <li >
-            <a href='/zh-cn/archives/' >
-                
-                
-                
-                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-archive" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
-  <path stroke="none" d="M0 0h24v24H0z"/>
-  <rect x="3" y="4" width="18" height="4" rx="2" />
-  <path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-10" />
-  <line x1="10" y1="12" x2="14" y2="12" />
-</svg>
-
-
-
-                
-                <span>归档</span>
-            </a>
-        </li>
-        
-        
-        <li >
-            <a href='/zh-cn/search/' >
-                
-                
-                
-                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-search" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
-  <path stroke="none" d="M0 0h24v24H0z"/>
-  <circle cx="10" cy="10" r="7" />
-  <line x1="21" y1="21" x2="15" y2="15" />
-</svg>
-
-
-
-                
-                <span>搜索</span>
-            </a>
-        </li>
-        
-        <li class="menu-bottom-section">
-            <ol class="menu">
-                    
-                        <li id="i18n-switch">  
-                            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-language" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
-  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
-  <path d="M4 5h7" />
-  <path d="M9 3v2c0 4.418 -2.239 8 -5 8" />
-  <path d="M5 9c-.003 2.144 2.952 3.908 6.7 4" />
-  <path d="M12 20l4 -9l4 9" />
-  <path d="M19.1 18h-6.2" />
-</svg>
-
-
-
-                            <select name="language" title="language" onchange="window.location.href = this.selectedOptions[0].value">
-                                
-                                    <option value="https://sxttrt.github.io/" >English</option>
-                                
-                                    <option value="https://sxttrt.github.io/zh-cn/" selected>简体中文</option>
-                                
-                            </select>
-                        </li>
-                    
-                
-
-                
-                    <li id="dark-mode-toggle">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-toggle-left" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
-  <path stroke="none" d="M0 0h24v24H0z"/>
-  <circle cx="8" cy="12" r="2" />
-  <rect x="2" y="6" width="20" height="12" rx="6" />
-</svg>
-
-
-
-                        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-toggle-right" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
-  <path stroke="none" d="M0 0h24v24H0z"/>
-  <circle cx="16" cy="12" r="2" />
-  <rect x="2" y="6" width="20" height="12" rx="6" />
-</svg>
-
-
-
-                        <span>暗色模式</span>
-                    </li>
-                
-            </ol>
-        </li>
-    </ol>
-</aside>
-
-    <aside class="sidebar right-sidebar sticky">
-        
-            
-                
-    <section class="widget archives">
-        <div class="widget-icon">
-            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-hash" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
-  <path stroke="none" d="M0 0h24v24H0z"/>
-  <line x1="5" y1="9" x2="19" y2="9" />
-  <line x1="5" y1="15" x2="19" y2="15" />
-  <line x1="11" y1="4" x2="7" y2="20" />
-  <line x1="17" y1="4" x2="13" y2="20" />
-</svg>
-
-
-
-        </div>
-        <h2 class="widget-title section-title">目录</h2>
-        
-        <div class="widget--toc">
-            <nav id="TableOfContents">
-  <ol>
-    <li><a href="#一项目核心信息">一、项目核心信息</a></li>
-    <li><a href="#二项目背景与目标">二、项目背景与目标</a>
-      <ol>
-        <li><a href="#1-项目背景">1. 项目背景</a></li>
-        <li><a href="#2-核心目标">2. 核心目标</a></li>
-      </ol>
-    </li>
-    <li><a href="#三核心任务实现">三、核心任务实现</a>
-      <ol>
-        <li><a href="#任务一倒立摆控制lqr线性控制--reinforce强化学习控制">任务一：倒立摆控制（LQR线性控制 + REINFORCE强化学习控制）</a>
-          <ol>
-            <li><a href="#1-基于lqr的倒立摆线性控制">1. 基于LQR的倒立摆线性控制</a></li>
-            <li><a href="#2-基于reinforce的倒立摆强化学习控制">2. 基于REINFORCE的倒立摆强化学习控制</a></li>
-          </ol>
-        </li>
-        <li><a href="#任务二双足机器人ppo强化学习控制">任务二：双足机器人PPO强化学习控制</a>
-          <ol>
-            <li><a href="#1-系统架构与核心模块">1. 系统架构与核心模块</a></li>
-            <li><a href="#2-分层奖励函数设计">2. 分层奖励函数设计</a></li>
-          </ol>
-        </li>
-        <li><a href="#1-姿态控制奖励">1. 姿态控制奖励</a></li>
-        <li><a href="#2-垂直速度惩罚">2. 垂直速度惩罚</a></li>
-        <li><a href="#3-脚部离地时间奖励">3. 脚部离地时间奖励</a></li>
-        <li><a href="#4-指令追踪奖励">4. 指令追踪奖励</a></li>
-        <li><a href="#5-静止保持奖励">5. 静止保持奖励</a></li>
-        <li><a href="#6-碰撞关节极限惩罚">6. 碰撞/关节极限惩罚</a>
-          <ol>
-            <li><a href="#3-三级训练链路构建解决训练发散与步态问题">3. 三级训练链路构建（解决训练发散与步态问题）</a></li>
-            <li><a href="#4-关键问题解决与实验结果">4. 关键问题解决与实验结果</a></li>
-          </ol>
-        </li>
-      </ol>
-    </li>
-    <li><a href="#四项目成果与附件">四、项目成果与附件</a>
-      <ol>
-        <li><a href="#1-仿真成果展示">1. 仿真成果展示</a>
-          <ol>
-            <li><a href="#11-倒立摆稳定控制">1.1 倒立摆稳定控制</a></li>
-            <li><a href="#12-双足机器人步态模拟">1.2 双足机器人步态模拟</a></li>
-          </ol>
-        </li>
-        <li><a href="#2-核心探索结论">2. 核心探索结论</a></li>
-      </ol>
-    </li>
-  </ol>
-</nav>
-        </div>
-    </section>
-
-            
-        
-    </aside>
-
-
-            <main class="main full-width">
-    <article class="has-image main-article">
-    <header class="article-header">
-        <div class="article-image">
-            <a href="/zh-cn/p/rl-control-project/">
-                
-                    <img src="/RL/fengmian.png" loading="lazy" alt="Featured image of post 基于强化学习的倒立摆控制与双足机器人系统构建" />
-                
-            </a>
-        </div>
-    
-
-    <div class="article-details">
-    
-    <header class="article-category">
-        
-            <a href="/zh-cn/categories/%E9%A1%B9%E7%9B%AE%E6%88%90%E6%9E%9C/" >
-                项目成果
-            </a>
-        
-    </header>
-    
-
-    <div class="article-title-wrapper">
-        <h2 class="article-title">
-            <a href="/zh-cn/p/rl-control-project/">基于强化学习的倒立摆控制与双足机器人系统构建</a>
-        </h2>
-    
-        
-        <h3 class="article-subtitle">
-            强化学习项目完整记录，含倒立摆LQR控制与REINFORCE控制、双足机器人PPO训练体系搭建及复杂地形自适应行走
-        </h3>
-        
-    </div>
-
+<div id="chapters" data-open="0"><section class="article-content">
     
     
-    
-    
-    <footer class="article-time">
-        
-            <div>
-                <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-calendar-time" width="56" height="56" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
-  <path stroke="none" d="M0 0h24v24H0z"/>
-  <path d="M11.795 21h-6.795a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v4" />
-  <circle cx="18" cy="18" r="4" />
-  <path d="M15 3v4" />
-  <path d="M7 3v4" />
-  <path d="M3 11h16" />
-  <path d="M18 16.496v1.504l1 1" />
-</svg>
-                <time class="article-time--published">2025-06-20</time>
-            </div>
-        
-
-        
-    </footer>
-    
-
-    
-        <footer class="article-translations">
-            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-language" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
-  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
-  <path d="M4 5h7" />
-  <path d="M9 3v2c0 4.418 -2.239 8 -5 8" />
-  <path d="M5 9c-.003 2.144 2.952 3.908 6.7 4" />
-  <path d="M12 20l4 -9l4 9" />
-  <path d="M19.1 18h-6.2" />
-</svg>
-
-
-
-            <div>
-                
-                    <a href="https://sxttrt.github.io/p/rl-control-project/" class="link">English</a>
-                
-            </div>
-        </footer>
-    
-</div>
-
-</header>
-
-    <section class="article-content">
-    
-    
-    <!-- 完整MathJax配置（加载+识别规则），复制到文章开头即可 -->
-<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
-<script>
-// 明确MathJax的公式识别规则，避免冲突
-MathJax.config = {
-  tex: {
-    inlineMath: [['$', '$'], ['\\(', '\\)']],  // 行内公式：$...$ 或 \(...\)
-    displayMath: [['$$', '$$'], ['\\[', '\\]']],  // 行间公式：$$...$$ 或 \[...\]
-    processEscapes: true,  // 允许反斜杠转义（比如 \sum、\mu 正常生效）
-    processEnvironments: true  // 支持复杂公式环境（如矩阵、分段函数）
-  },
-  svg: {
-    fontCache: 'global'  // 缓存字体，加快渲染速度
-  }
-};
-</script>
-<h2 id="一项目核心信息">一、项目核心信息
+    <h2 id="一项目核心信息">一、项目核心信息
 </h2><div class="table-wrapper"><table>
 <thead>
 <tr>
@@ -618,13 +217,13 @@ $$K = [[-4.4267, 262.3615, -12.0165, 57.0248]]$$</p>
 </h3><ul>
 <li><strong>核心作用</strong>：维持躯干水平，避免前倾/后仰/侧倾</li>
 <li><strong>实现逻辑与公式</strong>：通过惩罚重力向量在XY平面的投影实现，投影越小说明躯干越接近水平，奖励越高，公式如下：
-$$\text{reward_orientation} = \sum \text{torch.square}(\text{projected_gravity}[:,:2])$$</li>
+$$\text{reward\_orientation} = \sum \text{torch.square}(\text{projected\_gravity}[:,:2])$$</li>
 </ul>
 <h3 id="2-垂直速度惩罚">2. 垂直速度惩罚
 </h3><ul>
 <li><strong>核心作用</strong>：抑制竖直方向大幅运动，稳定机器人重心</li>
 <li><strong>实现逻辑与公式</strong>：直接惩罚机身Z轴方向的速度，避免上下剧烈晃动，公式如下：
-$$\text{reward_lin_vel_z} = \text{torch.square}(\text{base_lin_vel}[:,2])$$</li>
+$$\text{reward\_lin\_vel\_z} = \text{torch.square}(\text{base\_lin\_vel}[:,2])$$</li>
 </ul>
 <h3 id="3-脚部离地时间奖励">3. 脚部离地时间奖励
 </h3><ul>
@@ -643,13 +242,13 @@ $$\text{reward_lin_vel_z} = \text{torch.square}(\text{base_lin_vel}[:,2])$$</li>
 <li><strong>实现逻辑与公式</strong>：包含3类细分奖励，均通过指数函数惩罚误差，误差越小奖励越高：
 <ol>
 <li>线速度追踪奖励（针对XY平面速度指令）：
-$$\text{reward_tracking_lin_vel} = \exp(-\text{lin_vel_error}/\text{tracking_sigma})$$
+$$\text{reward\_tracking\_lin\_vel} = \exp(-\text{lin\_vel\_error}/\text{tracking\_sigma})$$
 其中lin_vel_error$为XY平面实际速度与目标速度的误差，tracking_sigma为误差调节系数；</li>
 <li>角速度追踪奖励（针对Yaw轴转向指令）：
-$$\text{reward_tracking_ang_vel} = \exp(-\text{ang_vel_error}/\text{tracking_sigma})$$
+$$\text{reward\_tracking\_ang\_vel} = \exp(-\text{ang\_vel\_error}/\text{tracking\_sigma})$$
 其中ang_vel_error为Yaw轴实际角速度与目标角速度的误差；</li>
 <li>航向角追踪奖励（针对朝向指令）：
-$$\text{reward_heading_tracking} = \exp(-\text{heading_error}^2/\text{tracking_sigma})$$
+$$\text{reward\_heading\_tracking} = \exp(-\text{heading\_error}^2/\text{tracking\_sigma})$$
 其中heading_error为实际朝向与目标朝向的偏差。</li>
 </ol>
 </li>
@@ -660,11 +259,11 @@ $$\text{reward_heading_tracking} = \exp(-\text{heading_error}^2/\text{tracking_s
 <li><strong>实现逻辑与公式</strong>：通过双重惩罚引导静止状态，公式如下：
 <ol>
 <li>姿态误差计算：惩罚关节姿态偏离默认初始值：
-$$\text{pose_error} = \sum \text{torch.square}(\text{dof_pos}-\text{default_dof_pos})$$</li>
+$$\text{pose\_error} = \sum \text{torch.square}(\text{dof\_pos}-\text{default\_dof\_pos})$$</li>
 <li>运动误差计算：惩罚机身非必要的线速度和角速度：
-$$\text{vel_error} = \sum \text{torch.square}(\text{base_lin_vel}) + \sum \text{torch.square}(\text{base_ang_vel})$$</li>
+$$\text{vel\_error} = \sum \text{torch.square}(\text{base\_lin\_vel}) + \sum \text{torch.square}(\text{base\_ang\_vel})$$</li>
 <li>综合奖励：仅在指令速度接近0时生效，误差越小奖励越高：
-$$\text{reward_stand_still} = \exp(-(\text{pose_error} + 0.5\cdot\text{vel_error})) \cdot (\text{指令速度接近0})$$</li>
+$$\text{reward\_stand\_still} = \exp(-(\text{pose\_error} + 0.5\cdot\text{vel\_error})) \cdot (\text{指令速度接近0})$$</li>
 </ol>
 </li>
 </ul>
@@ -830,266 +429,13 @@ $$\text{reward_stand_still} = \exp(-(\text{pose_error} + 0.5\cdot\text{vel_error
 </table></div>
 
 </section>
+</div>
+</main>
+<aside class="outline"><strong>本文目录</strong><a href="#start">项目概览</a></aside>
+</div>
+<script src="/reader.js"></script>
 
+<script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']]},svg:{fontCache:'local'}}</script>
+<script defer src="/mathjax/tex-svg-full.js"></script>
 
-    <footer class="article-footer">
-    
-
-    </footer>
-
-
-    
-        <link 
-                rel="stylesheet" 
-                href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css"integrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI&#43;WdtXRGWt2kTvGFasHpSy3SV"crossorigin="anonymous"
-            ><script 
-                src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"integrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG&#43;vnGctmUb0ZY0l8"crossorigin="anonymous"
-                defer
-                >
-            </script><script 
-                src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"integrity="sha384-&#43;VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4&#43;/RRE05"crossorigin="anonymous"
-                defer
-                >
-            </script><script>
-    window.addEventListener("DOMContentLoaded", () => {
-        renderMathInElement(document.body, {
-            delimiters: [
-                { left: "$$", right: "$$", display: true },
-                { left: "$", right: "$", display: false },
-                { left: "\\(", right: "\\)", display: false },
-                { left: "\\[", right: "\\]", display: true }
-            ],
-            ignoredClasses: ["gist"]
-        });})
-</script>
-    
-</article>
-
-    
-
-    
-
-<aside class="related-content--wrapper">
-    <h2 class="section-title">相关文章</h2>
-    <div class="related-content">
-        <div class="flex article-list--tile">
-            
-                
-<article class="has-image">
-    <a href="/zh-cn/p/assembly/">
-        
-        
-            <div class="article-image">
-                
-                    <img src="/assembly.svg" loading="lazy" data-key="assembly" data-hash="/assembly.svg"/>
-                
-            </div>
-        
-
-        <div class="article-details">
-            <h2 class="article-title">多变种零件的机器人装配决策</h2>
-        </div>
-    </a>
-</article>
-
-            
-                
-<article class="has-image">
-    <a href="/zh-cn/p/llm-uav-custom-design/">
-        
-        
-            <div class="article-image">
-                
-                    <img src="/UAV1/fengmian.jpg" loading="lazy" data-key="llm-uav-custom-design" data-hash="/UAV1/fengmian.jpg"/>
-                
-            </div>
-        
-
-        <div class="article-details">
-            <h2 class="article-title">基于大语言模型的多旋翼无人机定制化设计与制造</h2>
-        </div>
-    </a>
-</article>
-
-            
-                
-<article class="has-image">
-    <a href="/zh-cn/p/painting-robot/">
-        
-        
-            <div class="article-image">
-                
-                    <img src="/gen3/fengmian.png" loading="lazy" data-key="painting-robot" data-hash="/gen3/fengmian.png"/>
-                
-            </div>
-        
-
-        <div class="article-details">
-            <h2 class="article-title">基于Gen3-lite机械臂的绘画机器人系统</h2>
-        </div>
-    </a>
-</article>
-
-            
-                
-<article class="has-image">
-    <a href="/zh-cn/p/ur-robot/">
-        
-        
-            <div class="article-image">
-                
-                    <img src="/UR-Robot/fengmian.png" loading="lazy" data-key="UR-Robot" data-hash="/UR-Robot/fengmian.png"/>
-                
-            </div>
-        
-
-        <div class="article-details">
-            <h2 class="article-title">声控协作式机器人系统设计与实现</h2>
-        </div>
-    </a>
-</article>
-
-            
-                
-<article class="has-image">
-    <a href="/zh-cn/p/gomoku-recognition/">
-        
-        
-            <div class="article-image">
-                
-                    <img src="/gomoku/fengmian.png" loading="lazy" data-key="gomoku-recognition" data-hash="/gomoku/fengmian.png"/>
-                
-            </div>
-        
-
-        <div class="article-details">
-            <h2 class="article-title">基于传统图像处理的五子棋识别与预测系统</h2>
-        </div>
-    </a>
-</article>
-
-            
-        </div>
-    </div>
-</aside>
-
-     
-    
-        
-    
-
-    <footer class="site-footer">
-    <section class="copyright">
-        &copy; 
-        
-            2025 - 
-        
-        2026 刘承韬
-    </section>
-    
-    <section class="powerby">
-        使用 <a href="https://gohugo.io/" target="_blank" rel="noopener">Hugo</a> 构建 <br />
-        主题 <b><a href="https://github.com/CaiJimmy/hugo-theme-stack" target="_blank" rel="noopener" data-version="3.26.0">Stack</a></b> 由 <a href="https://jimmycai.com" target="_blank" rel="noopener">Jimmy</a> 设计
-    </section>
-</footer>
-
-
-    
-<div class="pswp" tabindex="-1" role="dialog" aria-hidden="true">
-
-    
-    <div class="pswp__bg"></div>
-
-    
-    <div class="pswp__scroll-wrap">
-
-        
-        <div class="pswp__container">
-            <div class="pswp__item"></div>
-            <div class="pswp__item"></div>
-            <div class="pswp__item"></div>
-        </div>
-
-        
-        <div class="pswp__ui pswp__ui--hidden">
-
-            <div class="pswp__top-bar">
-
-                
-
-                <div class="pswp__counter"></div>
-
-                <button class="pswp__button pswp__button--close" title="Close (Esc)"></button>
-
-                <button class="pswp__button pswp__button--share" title="Share"></button>
-
-                <button class="pswp__button pswp__button--fs" title="Toggle fullscreen"></button>
-
-                <button class="pswp__button pswp__button--zoom" title="Zoom in/out"></button>
-
-                
-                
-                <div class="pswp__preloader">
-                    <div class="pswp__preloader__icn">
-                        <div class="pswp__preloader__cut">
-                            <div class="pswp__preloader__donut"></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="pswp__share-modal pswp__share-modal--hidden pswp__single-tap">
-                <div class="pswp__share-tooltip"></div>
-            </div>
-
-            <button class="pswp__button pswp__button--arrow--left" title="Previous (arrow left)">
-            </button>
-
-            <button class="pswp__button pswp__button--arrow--right" title="Next (arrow right)">
-            </button>
-
-            <div class="pswp__caption">
-                <div class="pswp__caption__center"></div>
-            </div>
-
-        </div>
-
-    </div>
-
-</div><script 
-                src="https://cdn.jsdelivr.net/npm/photoswipe@4.1.3/dist/photoswipe.min.js"integrity="sha256-ePwmChbbvXbsO02lbM3HoHbSHTHFAeChekF1xKJdleo="crossorigin="anonymous"
-                defer
-                >
-            </script><script 
-                src="https://cdn.jsdelivr.net/npm/photoswipe@4.1.3/dist/photoswipe-ui-default.min.js"integrity="sha256-UKkzOn/w1mBxRmLLGrSeyB4e1xbrp4xylgAWb3M42pU="crossorigin="anonymous"
-                defer
-                >
-            </script><link 
-                rel="stylesheet" 
-                href="https://cdn.jsdelivr.net/npm/photoswipe@4.1.3/dist/default-skin/default-skin.min.css"crossorigin="anonymous"
-            ><link 
-                rel="stylesheet" 
-                href="https://cdn.jsdelivr.net/npm/photoswipe@4.1.3/dist/photoswipe.min.css"crossorigin="anonymous"
-            >
-
-            </main>
-        </div>
-        <script 
-                src="https://cdn.jsdelivr.net/npm/node-vibrant@3.1.6/dist/vibrant.min.js"integrity="sha256-awcR2jno4kI5X0zL8ex0vi2z&#43;KMkF24hUW8WePSA9HM="crossorigin="anonymous"
-                
-                >
-            </script><script type="text/javascript" src="/ts/main.js" defer></script>
-<script>
-    (function () {
-        const customFont = document.createElement('link');
-        customFont.href = "https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap";
-
-        customFont.type = "text/css";
-        customFont.rel = "stylesheet";
-
-        document.head.appendChild(customFont);
-    }());
-</script>
-
-    </body>
-</html>
+</body></html>

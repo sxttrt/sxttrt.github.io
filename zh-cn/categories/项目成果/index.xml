@@ -8,22 +8,92 @@
         <language>zh-cn</language>
         <copyright>刘承韬</copyright>
         <lastBuildDate>Fri, 08 May 2026 00:00:00 +0000</lastBuildDate><atom:link href="https://sxttrt.github.io/zh-cn/categories/%E9%A1%B9%E7%9B%AE%E6%88%90%E6%9E%9C/index.xml" rel="self" type="application/rss+xml" /><item>
-        <title>多变种零件的机器人装配决策</title>
+        <title>基于多模态大模型的多变种零件装配决策系统研究</title>
         <link>https://sxttrt.github.io/zh-cn/p/assembly/</link>
         <pubDate>Fri, 08 May 2026 00:00:00 +0000</pubDate>
         
         <guid>https://sxttrt.github.io/zh-cn/p/assembly/</guid>
-        <description>&lt;img src="https://sxttrt.github.io/assembly.svg" alt="Featured image of post 多变种零件的机器人装配决策" /&gt;&lt;h2 id=&#34;夹得住能装进去吗&#34;&gt;夹得住，能装进去吗？
-&lt;/h2&gt;&lt;p&gt;夹爪抓稳一个零件后，手指可能恰好挡住配合面。我的毕业设计研究的是，换一种零件后，如何在抓取之前就把装配所需的空间考虑进去。&lt;/p&gt;
-&lt;h2 id=&#34;从零件模型到抓取姿态&#34;&gt;从零件模型到抓取姿态
-&lt;/h2&gt;&lt;ol&gt;
-&lt;li&gt;&lt;strong&gt;提取几何信息。&lt;/strong&gt; 对 STL 模型动态切片，把特征的位置和尺寸写入 JSON，再生成三个视角的深度投影图。&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;判断特征用途。&lt;/strong&gt; 多模态模型结合投影图与几何数据判断哪些特征参与配合。尺寸来自模型计算，减少从图像估计三维距离的误差。&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;检查夹爪空间。&lt;/strong&gt; 把夹爪的物理尺寸作为约束，确定抓取姿态、需要避让的区域，并为 SAM 3 生成分割提示。&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;在实物上验证。&lt;/strong&gt; 用分割结果定位零件，在 UR5 平台上完成容错空间为 2 mm 的装配任务。&lt;/li&gt;
-&lt;/ol&gt;
-&lt;h2 id=&#34;验证边界&#34;&gt;验证边界
-&lt;/h2&gt;&lt;p&gt;2 mm 描述的是这次装配任务允许的偏差。要判断系统对更多零件是否可靠，还需要扩大测试范围，并考虑材料、摩擦等仅靠几何模型难以表达的因素。&lt;/p&gt;
+        <description>&lt;img src="https://sxttrt.github.io/assembly/placement.png" alt="Featured image of post 基于多模态大模型的多变种零件装配决策系统研究" /&gt;&lt;h2 id=&#34;为什么抓稳了还可能装不进去&#34;&gt;为什么抓稳了还可能装不进去？
+&lt;/h2&gt;&lt;p&gt;无人机动力模块上有电机、线缆和薄壁结构。夹爪如果压到线路，可能损伤零件。如果夹在装配接触面上，模块到了基座上方，手指却会挡住最后一段下落路径。&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://sxttrt.github.io/assembly/module.png&#34;
+	
+	
+	
+	loading=&#34;lazy&#34;
+	
+		alt=&#34;动力模块的实物与三维设计模型&#34;
+	
+	
+&gt;&lt;/p&gt;
+&lt;p&gt;我把装配时需要留空的区域提前纳入抓取决策。系统先从设计模型找出可夹持的面，再根据实物在工作台上的位置调整动作。这样，换一个零件时，可以重新读取模型和图像，不必先为它标注一套训练数据。&lt;/p&gt;
+&lt;h2 id=&#34;识别实验与实机结果&#34;&gt;识别实验与实机结果
+&lt;/h2&gt;&lt;p&gt;我按几何复杂度分三组，每组抽取 10 个零件。一个零件可以有多个孔、槽或凸起，因此这里按特征数统计。有效匹配数已经扣除了模型凭空给出的特征。&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th style=&#34;text-align:left&#34;&gt;零件组&lt;/th&gt;
+&lt;th style=&#34;text-align:right&#34;&gt;有效匹配 / 标注特征&lt;/th&gt;
+&lt;th style=&#34;text-align:right&#34;&gt;特征匹配率&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;简单&lt;/td&gt;
+&lt;td style=&#34;text-align:right&#34;&gt;29 / 29&lt;/td&gt;
+&lt;td style=&#34;text-align:right&#34;&gt;100%&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;中等&lt;/td&gt;
+&lt;td style=&#34;text-align:right&#34;&gt;25 / 31&lt;/td&gt;
+&lt;td style=&#34;text-align:right&#34;&gt;80.65%&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;复杂&lt;/td&gt;
+&lt;td style=&#34;text-align:right&#34;&gt;27 / 33&lt;/td&gt;
+&lt;td style=&#34;text-align:right&#34;&gt;81.82%&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;在复杂组，加入几何数据后，特征中心定位的均方根误差为 &lt;strong&gt;2.5724 mm&lt;/strong&gt;，纯视觉方案为 &lt;strong&gt;47.0564 mm&lt;/strong&gt;。这项比较衡量的是从模型中提取几何位置的误差。&lt;/p&gt;
+&lt;p&gt;实机测试单独进行。UR5 夹住动力模块长边后，重新定位红色基座，随后完成放置。&lt;strong&gt;2 mm 是这次任务允许的装配偏差&lt;/strong&gt;。一次成功的演示还不能说明批量装配的成功率。&lt;/p&gt;
+&lt;h2 id=&#34;几何测量与模型推理&#34;&gt;几何测量与模型推理
+&lt;/h2&gt;&lt;p&gt;只看投影图，模型能认出齿轮，但容易误判孔中心和直径。我对 STL 网格动态切片，把截面上的特征位置和尺寸写成 JSON，并从三个方向生成深度投影图。&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://sxttrt.github.io/assembly/gear.png&#34;
+	
+	
+	
+	loading=&#34;lazy&#34;
+	
+		alt=&#34;齿轮的深度投影与中心孔特征标注&#34;
+	
+	
+&gt;&lt;/p&gt;
+&lt;p&gt;多模态模型结合两种输入判断特征用途。比如中心孔需要留给配合件，夹持候选区域就应绕开它。尺寸来自切片计算，投影图则帮助模型理解特征之间的空间关系。&lt;/p&gt;
+&lt;h2 id=&#34;从夹爪约束到实物定位&#34;&gt;从夹爪约束到实物定位
+&lt;/h2&gt;&lt;p&gt;判断哪里能夹，需要同时考虑夹爪开口、手指宽度和放置时的避让区域。系统把这些约束加入决策过程，生成抓取姿态以及给 SAM 3 的分割提示。&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://sxttrt.github.io/assembly/mask.png&#34;
+	
+	
+	
+	loading=&#34;lazy&#34;
+	
+		alt=&#34;分割验证中粉色掩膜标出的目标零件&#34;
+	
+	
+&gt;&lt;/p&gt;
+&lt;p&gt;我先在仿真图像上检查分割掩膜是否覆盖目标，再用相机观察真实工作台。抓取模块后，视野中的物体位置已经改变，因此放置前还要重新识别基座。&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://sxttrt.github.io/assembly/target.png&#34;
+	
+	
+	
+	loading=&#34;lazy&#34;
+	
+		alt=&#34;机械臂相机画面中定位到的装配基座&#34;
+	
+	
+&gt;&lt;/p&gt;
+&lt;h2 id=&#34;实验边界与下一步&#34;&gt;实验边界与下一步
+&lt;/h2&gt;&lt;p&gt;几何信息可以排除明显的碰撞，却不能直接给出表面摩擦、材料刚度或线缆变形。下一步需要在多种材料与初始姿态下重复装配，分别记录识别失败、抓取滑移和放置干涉，才能判断哪一步最影响成功率。&lt;/p&gt;
 </description>
         </item>
         <item>
@@ -32,23 +102,7 @@
         <pubDate>Fri, 20 Jun 2025 00:00:00 +0000</pubDate>
         
         <guid>https://sxttrt.github.io/zh-cn/p/rl-control-project/</guid>
-        <description>&lt;img src="https://sxttrt.github.io/RL/fengmian.png" alt="Featured image of post 基于强化学习的倒立摆控制与双足机器人系统构建" /&gt;&lt;!-- 完整MathJax配置（加载+识别规则），复制到文章开头即可 --&gt;
-&lt;script id=&#34;MathJax-script&#34; async src=&#34;https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js&#34;&gt;&lt;/script&gt;
-&lt;script&gt;
-// 明确MathJax的公式识别规则，避免冲突
-MathJax.config = {
-  tex: {
-    inlineMath: [[&#39;$&#39;, &#39;$&#39;], [&#39;\\(&#39;, &#39;\\)&#39;]],  // 行内公式：$...$ 或 \(...\)
-    displayMath: [[&#39;$$&#39;, &#39;$$&#39;], [&#39;\\[&#39;, &#39;\\]&#39;]],  // 行间公式：$$...$$ 或 \[...\]
-    processEscapes: true,  // 允许反斜杠转义（比如 \sum、\mu 正常生效）
-    processEnvironments: true  // 支持复杂公式环境（如矩阵、分段函数）
-  },
-  svg: {
-    fontCache: &#39;global&#39;  // 缓存字体，加快渲染速度
-  }
-};
-&lt;/script&gt;
-&lt;h2 id=&#34;一项目核心信息&#34;&gt;一、项目核心信息
+        <description>&lt;img src="https://sxttrt.github.io/RL/fengmian.png" alt="Featured image of post 基于强化学习的倒立摆控制与双足机器人系统构建" /&gt;&lt;h2 id=&#34;一项目核心信息&#34;&gt;一、项目核心信息
 &lt;/h2&gt;&lt;table&gt;
 &lt;thead&gt;
 &lt;tr&gt;
@@ -242,13 +296,13 @@ $$K = [[-4.4267, 262.3615, -12.0165, 57.0248]]$$&lt;/p&gt;
 &lt;/h3&gt;&lt;ul&gt;
 &lt;li&gt;&lt;strong&gt;核心作用&lt;/strong&gt;：维持躯干水平，避免前倾/后仰/侧倾&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;实现逻辑与公式&lt;/strong&gt;：通过惩罚重力向量在XY平面的投影实现，投影越小说明躯干越接近水平，奖励越高，公式如下：
-$$\text{reward_orientation} = \sum \text{torch.square}(\text{projected_gravity}[:,:2])$$&lt;/li&gt;
+$$\text{reward\_orientation} = \sum \text{torch.square}(\text{projected\_gravity}[:,:2])$$&lt;/li&gt;
 &lt;/ul&gt;
 &lt;h3 id=&#34;2-垂直速度惩罚&#34;&gt;2. 垂直速度惩罚
 &lt;/h3&gt;&lt;ul&gt;
 &lt;li&gt;&lt;strong&gt;核心作用&lt;/strong&gt;：抑制竖直方向大幅运动，稳定机器人重心&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;实现逻辑与公式&lt;/strong&gt;：直接惩罚机身Z轴方向的速度，避免上下剧烈晃动，公式如下：
-$$\text{reward_lin_vel_z} = \text{torch.square}(\text{base_lin_vel}[:,2])$$&lt;/li&gt;
+$$\text{reward\_lin\_vel\_z} = \text{torch.square}(\text{base\_lin\_vel}[:,2])$$&lt;/li&gt;
 &lt;/ul&gt;
 &lt;h3 id=&#34;3-脚部离地时间奖励&#34;&gt;3. 脚部离地时间奖励
 &lt;/h3&gt;&lt;ul&gt;
@@ -267,13 +321,13 @@ $$\text{reward_lin_vel_z} = \text{torch.square}(\text{base_lin_vel}[:,2])$$&lt;/
 &lt;li&gt;&lt;strong&gt;实现逻辑与公式&lt;/strong&gt;：包含3类细分奖励，均通过指数函数惩罚误差，误差越小奖励越高：
 &lt;ol&gt;
 &lt;li&gt;线速度追踪奖励（针对XY平面速度指令）：
-$$\text{reward_tracking_lin_vel} = \exp(-\text{lin_vel_error}/\text{tracking_sigma})$$
+$$\text{reward\_tracking\_lin\_vel} = \exp(-\text{lin\_vel\_error}/\text{tracking\_sigma})$$
 其中lin_vel_error$为XY平面实际速度与目标速度的误差，tracking_sigma为误差调节系数；&lt;/li&gt;
 &lt;li&gt;角速度追踪奖励（针对Yaw轴转向指令）：
-$$\text{reward_tracking_ang_vel} = \exp(-\text{ang_vel_error}/\text{tracking_sigma})$$
+$$\text{reward\_tracking\_ang\_vel} = \exp(-\text{ang\_vel\_error}/\text{tracking\_sigma})$$
 其中ang_vel_error为Yaw轴实际角速度与目标角速度的误差；&lt;/li&gt;
 &lt;li&gt;航向角追踪奖励（针对朝向指令）：
-$$\text{reward_heading_tracking} = \exp(-\text{heading_error}^2/\text{tracking_sigma})$$
+$$\text{reward\_heading\_tracking} = \exp(-\text{heading\_error}^2/\text{tracking\_sigma})$$
 其中heading_error为实际朝向与目标朝向的偏差。&lt;/li&gt;
 &lt;/ol&gt;
 &lt;/li&gt;
@@ -284,11 +338,11 @@ $$\text{reward_heading_tracking} = \exp(-\text{heading_error}^2/\text{tracking_s
 &lt;li&gt;&lt;strong&gt;实现逻辑与公式&lt;/strong&gt;：通过双重惩罚引导静止状态，公式如下：
 &lt;ol&gt;
 &lt;li&gt;姿态误差计算：惩罚关节姿态偏离默认初始值：
-$$\text{pose_error} = \sum \text{torch.square}(\text{dof_pos}-\text{default_dof_pos})$$&lt;/li&gt;
+$$\text{pose\_error} = \sum \text{torch.square}(\text{dof\_pos}-\text{default\_dof\_pos})$$&lt;/li&gt;
 &lt;li&gt;运动误差计算：惩罚机身非必要的线速度和角速度：
-$$\text{vel_error} = \sum \text{torch.square}(\text{base_lin_vel}) + \sum \text{torch.square}(\text{base_ang_vel})$$&lt;/li&gt;
+$$\text{vel\_error} = \sum \text{torch.square}(\text{base\_lin\_vel}) + \sum \text{torch.square}(\text{base\_ang\_vel})$$&lt;/li&gt;
 &lt;li&gt;综合奖励：仅在指令速度接近0时生效，误差越小奖励越高：
-$$\text{reward_stand_still} = \exp(-(\text{pose_error} + 0.5\cdot\text{vel_error})) \cdot (\text{指令速度接近0})$$&lt;/li&gt;
+$$\text{reward\_stand\_still} = \exp(-(\text{pose\_error} + 0.5\cdot\text{vel\_error})) \cdot (\text{指令速度接近0})$$&lt;/li&gt;
 &lt;/ol&gt;
 &lt;/li&gt;
 &lt;/ul&gt;
@@ -460,21 +514,7 @@ $$\text{reward_stand_still} = \exp(-(\text{pose_error} + 0.5\cdot\text{vel_error
         <pubDate>Thu, 05 Jun 2025 00:00:00 +0000</pubDate>
         
         <guid>https://sxttrt.github.io/zh-cn/p/llm-uav-custom-design/</guid>
-        <description>&lt;img src="https://sxttrt.github.io/UAV1/fengmian.jpg" alt="Featured image of post 基于大语言模型的多旋翼无人机定制化设计与制造" /&gt;&lt;!-- MathJax配置（用于渲染技术公式） --&gt;
-&lt;script id=&#34;MathJax-script&#34; async src=&#34;https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js&#34;&gt;&lt;/script&gt;
-&lt;script&gt;
-MathJax.config = {
-  tex: {
-    inlineMath: [[&#39;$&#39;, &#39;$&#39;], [&#39;\\(&#39;, &#39;\\)&#39;]],
-    displayMath: [[&#39;$$&#39;, &#39;$$&#39;], [&#39;\\[&#39;, &#39;\\]&#39;]],
-    processEscapes: true
-  },
-  svg: {
-    fontCache: &#39;global&#39;
-  }
-};
-&lt;/script&gt;
-&lt;h2 id=&#34;一项目核心信息&#34;&gt;一、项目核心信息
+        <description>&lt;img src="https://sxttrt.github.io/UAV1/fengmian.jpg" alt="Featured image of post 基于大语言模型的多旋翼无人机定制化设计与制造" /&gt;&lt;h2 id=&#34;一项目核心信息&#34;&gt;一、项目核心信息
 &lt;/h2&gt;&lt;table&gt;
 &lt;thead&gt;
 &lt;tr&gt;
@@ -820,21 +860,7 @@ center; margin: 20px 0;&#34;&gt;
         <pubDate>Wed, 04 Jun 2025 00:00:00 +0000</pubDate>
         
         <guid>https://sxttrt.github.io/zh-cn/p/painting-robot/</guid>
-        <description>&lt;img src="https://sxttrt.github.io/gen3/fengmian.png" alt="Featured image of post 基于Gen3-lite机械臂的绘画机器人系统" /&gt;&lt;!-- MathJax配置 --&gt;
-&lt;script id=&#34;MathJax-script&#34; async src=&#34;https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js&#34;&gt;&lt;/script&gt;
-&lt;script&gt;
-MathJax.config = {
-  tex: {
-    inlineMath: [[&#39;$&#39;, &#39;$&#39;], [&#39;\\(&#39;, &#39;\\)&#39;]],
-    displayMath: [[&#39;$$&#39;, &#39;$$&#39;], [&#39;\\[&#39;, &#39;\\]&#39;]],
-    processEscapes: true
-  },
-  svg: {
-    fontCache: &#39;global&#39;
-  }
-};
-&lt;/script&gt;
-&lt;h2 id=&#34;一项目核心信息&#34;&gt;一、项目核心信息
+        <description>&lt;img src="https://sxttrt.github.io/gen3/fengmian.png" alt="Featured image of post 基于Gen3-lite机械臂的绘画机器人系统" /&gt;&lt;h2 id=&#34;一项目核心信息&#34;&gt;一、项目核心信息
 &lt;/h2&gt;&lt;table&gt;
 &lt;thead&gt;
 &lt;tr&gt;
@@ -1582,23 +1608,7 @@ $$\Delta z = K_p e_f + K_d \dot{e}&lt;em&gt;f$$
         <pubDate>Sat, 30 Nov 2024 00:00:00 +0000</pubDate>
         
         <guid>https://sxttrt.github.io/zh-cn/p/ai-research/</guid>
-        <description>&lt;img src="https://sxttrt.github.io/ai/fengmian.png" alt="Featured image of post 基于传统机器学习算法的分类与图像处理研究" /&gt;&lt;!-- 完整MathJax配置（加载+识别规则），复制到文章开头即可 --&gt;
-&lt;script id=&#34;MathJax-script&#34; async src=&#34;https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js&#34;&gt;&lt;/script&gt;
-&lt;script&gt;
-// 明确MathJax的公式识别规则，避免冲突
-MathJax.config = {
-  tex: {
-    inlineMath: [[&#39;$&#39;, &#39;$&#39;], [&#39;\\(&#39;, &#39;\\)&#39;]],  // 行内公式：$...$ 或 \(...\)
-    displayMath: [[&#39;$$&#39;, &#39;$$&#39;], [&#39;\\[&#39;, &#39;\\]&#39;]],  // 行间公式：$$...$$ 或 \[...\]
-    processEscapes: true,  // 允许反斜杠转义（比如 \sum、\mu 正常生效）
-    processEnvironments: true  // 支持复杂公式环境（如矩阵、分段函数）
-  },
-  svg: {
-    fontCache: &#39;global&#39;  // 缓存字体，加快渲染速度
-  }
-};
-&lt;/script&gt;
-&lt;h2 id=&#34;一项目核心信息&#34;&gt;一、项目核心信息
+        <description>&lt;img src="https://sxttrt.github.io/ai/fengmian.png" alt="Featured image of post 基于传统机器学习算法的分类与图像处理研究" /&gt;&lt;h2 id=&#34;一项目核心信息&#34;&gt;一、项目核心信息
 &lt;/h2&gt;&lt;table&gt;
 &lt;thead&gt;
 &lt;tr&gt;

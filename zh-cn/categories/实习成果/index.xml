@@ -13,21 +13,7 @@
         <pubDate>Tue, 19 Aug 2025 00:00:00 +0000</pubDate>
         
         <guid>https://sxttrt.github.io/zh-cn/p/googoltech-internship/</guid>
-        <description>&lt;img src="https://sxttrt.github.io/internship/fengmian.png" alt="Featured image of post 固高科技实习报告：基于运动控制技术的PCB打孔机系统开发" /&gt;&lt;!-- MathJax配置（用于渲染技术公式） --&gt;
-&lt;script id=&#34;MathJax-script&#34; async src=&#34;https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js&#34;&gt;&lt;/script&gt;
-&lt;script&gt;
-MathJax.config = {
-  tex: {
-    inlineMath: [[&#39;$&#39;, &#39;$&#39;], [&#39;\\(&#39;, &#39;\\)&#39;]],
-    displayMath: [[&#39;$$&#39;, &#39;$$&#39;], [&#39;\\[&#39;, &#39;\\]&#39;]],
-    processEscapes: true
-  },
-  svg: {
-    fontCache: &#39;global&#39;
-  }
-};
-&lt;/script&gt;
-&lt;h2 id=&#34;一实习核心信息&#34;&gt;一、实习核心信息
+        <description>&lt;img src="https://sxttrt.github.io/internship/fengmian.png" alt="Featured image of post 固高科技实习报告：基于运动控制技术的PCB打孔机系统开发" /&gt;&lt;h2 id=&#34;一实习核心信息&#34;&gt;一、实习核心信息
 &lt;/h2&gt;&lt;table&gt;
 &lt;thead&gt;
 &lt;tr&gt;
