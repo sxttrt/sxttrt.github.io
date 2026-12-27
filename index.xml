@@ -8,22 +8,98 @@
         <language>en</language>
         <copyright>刘承韬</copyright>
         <lastBuildDate>Fri, 08 May 2026 00:00:00 +0000</lastBuildDate><atom:link href="https://sxttrt.github.io/index.xml" rel="self" type="application/rss+xml" /><item>
-        <title>Planning robotic assembly across part variants</title>
+        <title>Planning robotic assembly across part variants with a multimodal model</title>
         <link>https://sxttrt.github.io/p/assembly/</link>
         <pubDate>Fri, 08 May 2026 00:00:00 +0000</pubDate>
         
         <guid>https://sxttrt.github.io/p/assembly/</guid>
-        <description>&lt;img src="https://sxttrt.github.io/assembly.svg" alt="Featured image of post Planning robotic assembly across part variants" /&gt;&lt;h2 id=&#34;a-stable-grasp-can-block-assembly&#34;&gt;A stable grasp can block assembly
-&lt;/h2&gt;&lt;p&gt;A gripper can hold a part securely while its fingers cover the mating surface. My undergraduate thesis explored how to reserve clearance for assembly before picking up a new part.&lt;/p&gt;
-&lt;h2 id=&#34;from-a-model-to-a-grasp&#34;&gt;From a model to a grasp
-&lt;/h2&gt;&lt;ol&gt;
-&lt;li&gt;&lt;strong&gt;Measure the part.&lt;/strong&gt; Slice the STL model dynamically, record feature locations and dimensions in JSON, and render depth projections from three directions.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Identify mating features.&lt;/strong&gt; A multimodal model interprets the views alongside the measurements. Computing dimensions from geometry reduces the need to infer distances from images.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Check clearance.&lt;/strong&gt; Use the physical dimensions of the gripper to constrain the grasp pose, identify regions to avoid and generate segmentation prompts for SAM 3.&lt;/li&gt;
-&lt;li&gt;&lt;strong&gt;Test on hardware.&lt;/strong&gt; Locate the part with the segmentation mask and execute the assembly on a UR5 arm. The test task allowed 2 mm of tolerance.&lt;/li&gt;
-&lt;/ol&gt;
-&lt;h2 id=&#34;limits-of-the-test&#34;&gt;Limits of the test
-&lt;/h2&gt;&lt;p&gt;The 2 mm figure describes the tolerance of this particular assembly. Evaluating reliability across a wider range of parts would require more trials and consideration of properties such as material and friction.&lt;/p&gt;
+        <description>&lt;img src="https://sxttrt.github.io/assembly/placement.png" alt="Featured image of post Planning robotic assembly across part variants with a multimodal model" /&gt;&lt;h2 id=&#34;when-a-stable-grasp-gets-in-the-way&#34;&gt;When a stable grasp gets in the way
+&lt;/h2&gt;&lt;p&gt;A multirotor power module combines a motor, wiring and thin walls in a small space. Gripping the wiring could damage it. Gripping a mating surface creates a different problem. The fingers can block the last few millimeters of travel as the module descends onto the base.&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://sxttrt.github.io/assembly/module.png&#34;
+	
+	
+	
+	loading=&#34;lazy&#34;
+	
+		alt=&#34;The physical power module beside its CAD model&#34;
+	
+	
+&gt;&lt;/p&gt;
+&lt;p&gt;I brought those clearance requirements into the grasp decision. The system first finds candidate contact surfaces in the design model, then adapts the motion to the location of the physical part on the bench. For a new part, it can read a new model and camera image without first collecting a labeled training set for that part.&lt;/p&gt;
+&lt;h2 id=&#34;why-grip-along-the-long-edges&#34;&gt;Why grip along the long edges?
+&lt;/h2&gt;&lt;p&gt;I started with the pose at the end of the operation. When the module sits on the red base, its underside must be clear and the gripper needs space on both sides to open. The center of the outline in a top view tells us little about whether the fingers will hit the motor on the way down.&lt;/p&gt;
+&lt;p&gt;I excluded the electrical and mechanical components that needed protection and the surfaces that had to mate. I then checked whether the fingers would fit on the remaining faces. On this module, gripping along the long edges left the interface exposed. A gear or a bracket with mounting holes would require a fresh assessment of which surfaces matter for assembly.&lt;/p&gt;
+&lt;h2 id=&#34;testing-feature-recognition&#34;&gt;Testing feature recognition
+&lt;/h2&gt;&lt;p&gt;I sampled ten parts from each of three levels of geometric complexity. A part can have several holes, slots or protrusions, so the counts below refer to features. The valid match count includes a penalty for features the model reported that were absent from the part.&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th style=&#34;text-align:left&#34;&gt;Complexity&lt;/th&gt;
+&lt;th style=&#34;text-align:right&#34;&gt;Valid matches / annotated features&lt;/th&gt;
+&lt;th style=&#34;text-align:right&#34;&gt;Match rate&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;Easy&lt;/td&gt;
+&lt;td style=&#34;text-align:right&#34;&gt;29 / 29&lt;/td&gt;
+&lt;td style=&#34;text-align:right&#34;&gt;100%&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;Medium&lt;/td&gt;
+&lt;td style=&#34;text-align:right&#34;&gt;25 / 31&lt;/td&gt;
+&lt;td style=&#34;text-align:right&#34;&gt;80.65%&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style=&#34;text-align:left&#34;&gt;Hard&lt;/td&gt;
+&lt;td style=&#34;text-align:right&#34;&gt;27 / 33&lt;/td&gt;
+&lt;td style=&#34;text-align:right&#34;&gt;81.82%&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;On the hardest set, the root mean square error in feature center position was &lt;strong&gt;2.5724 mm&lt;/strong&gt; with geometric measurements and &lt;strong&gt;47.0564 mm&lt;/strong&gt; with images alone. This comparison measures how accurately the system recovered positions from a digital model.&lt;/p&gt;
+&lt;p&gt;Both the medium and hard sets fell six valid matches short of their annotated totals. The hard set had more annotated features, which accounts for its slightly higher percentage. Ten parts per group give little reason to conclude that the system finds more complex parts easier.&lt;/p&gt;
+&lt;h2 id=&#34;from-the-workbench-to-the-base&#34;&gt;From the workbench to the base
+&lt;/h2&gt;&lt;p&gt;I tested physical assembly separately. The UR5 grasped the long edges of the module, located the red base again and seated the module. &lt;strong&gt;The task allowed 2 mm of assembly tolerance.&lt;/strong&gt; One successful demonstration cannot establish a production success rate.&lt;/p&gt;
+&lt;p&gt;The two measurements refer to different stages. The feature center errors describe positions extracted from the digital model. During placement, the camera also observes the actual base on the workbench. The model error alone cannot tell us where the gripper will end up.&lt;/p&gt;
+&lt;h2 id=&#34;combining-geometry-and-visual-reasoning&#34;&gt;Combining geometry and visual reasoning
+&lt;/h2&gt;&lt;p&gt;A model can recognize a gear from a projection yet misjudge the center or diameter of its bore. I sliced the STL mesh dynamically, recorded feature positions and dimensions in JSON and generated depth projections from three directions.&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://sxttrt.github.io/assembly/gear.png&#34;
+	
+	
+	
+	loading=&#34;lazy&#34;
+	
+		alt=&#34;Depth projection of a gear with the central bore marked&#34;
+	
+	
+&gt;&lt;/p&gt;
+&lt;p&gt;The multimodal model uses both inputs to interpret what each feature does. If a mating part needs the central bore, the grasp should leave it clear. The cross sections supply the measurements, while the projections show how the features relate in space.&lt;/p&gt;
+&lt;h2 id=&#34;locating-the-physical-part&#34;&gt;Locating the physical part
+&lt;/h2&gt;&lt;p&gt;The grasp decision depends on the gripper opening, finger width and the areas that must remain clear during placement. The system uses these constraints to propose a grasp pose and generate prompts for SAM 3.&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://sxttrt.github.io/assembly/mask.png&#34;
+	
+	
+	
+	loading=&#34;lazy&#34;
+	
+		alt=&#34;A pink segmentation mask over the target part&#34;
+	
+	
+&gt;&lt;/p&gt;
+&lt;p&gt;I first checked mask coverage in simulated images, then moved to camera views of the workbench. Picking up the module changes the scene, so the system locates the base again before placing the module.&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://sxttrt.github.io/assembly/target.png&#34;
+	
+	
+	
+	loading=&#34;lazy&#34;
+	
+		alt=&#34;The assembly base located in the robot camera view&#34;
+	
+	
+&gt;&lt;/p&gt;
+&lt;h2 id=&#34;limits-and-next-steps&#34;&gt;Limits and next steps
+&lt;/h2&gt;&lt;p&gt;Geometry helps rule out obvious collisions. It tells us less about friction, stiffness or how a cable will bend. I would next repeat the assembly with different materials and starting poses, recording recognition failures, slips and placement collisions separately to see which stage limits reliability.&lt;/p&gt;
 </description>
         </item>
         <item>
@@ -32,19 +108,29 @@
         <pubDate>Thu, 05 Feb 2026 00:00:00 +0000</pubDate>
         
         <guid>https://sxttrt.github.io/about-me/</guid>
-        <description>&lt;p&gt;I’m Chengtao Liu, a master’s student at the University of Hong Kong. My background is in automation at Southern University of Science and Technology (SUSTech). I like to put algorithms on real machines and use the failures I see to guide the next design.&lt;/p&gt;
-&lt;h2 id=&#34;engineering-projects&#34;&gt;Engineering projects
-&lt;/h2&gt;&lt;p&gt;My &lt;a class=&#34;link&#34; href=&#34;https://sxttrt.github.io/p/assembly/&#34; &gt;undergraduate thesis&lt;/a&gt; explored a related problem on a UR5 arm. When the part changes, how can the robot find a grasp that leaves room for assembly?&lt;/p&gt;
-&lt;h2 id=&#34;competitions-and-industry&#34;&gt;Competitions and industry
+        <description>&lt;p&gt;I’m &lt;strong&gt;Chengtao Liu (刘承韬)&lt;/strong&gt;, a master’s student at the &lt;strong&gt;University of Hong Kong&lt;/strong&gt;. My studies focus on robot perception, motion control and systems integration. I studied Automation at the School of System Design and Intelligent Manufacturing at Southern University of Science and Technology (SUSTech).&lt;/p&gt;
+&lt;p&gt;I like the questions that come up when I take an idea to the workbench. One in particular stayed with me during my first assembly experiments. How can a robot hold a part so securely and still be unable to put it in place?&lt;/p&gt;
+&lt;h2 id=&#34;from-grasping-to-assembly&#34;&gt;From grasping to assembly
+&lt;/h2&gt;&lt;p&gt;That question became the starting point for my &lt;a class=&#34;link&#34; href=&#34;https://sxttrt.github.io/p/assembly/&#34; &gt;undergraduate thesis&lt;/a&gt;. To install a power module, the gripper has to avoid the motor and wiring while leaving the mating surface clear. I worked backward from the final pose, identifying where the fingers would get in the way before choosing which sides to grip.&lt;/p&gt;
+&lt;p&gt;I supplied a multimodal model with measurements from STL files and depth projections from several angles. I then used the gripper dimensions to narrow down the contact points and SAM 3 to locate the target in the camera image. I tested feature recognition on 30 parts and used a UR5 arm to complete a physical assembly trial with a tolerance of 2 mm.&lt;/p&gt;
+&lt;h2 id=&#34;at-the-university-of-hong-kong&#34;&gt;At the University of Hong Kong
+&lt;/h2&gt;&lt;p&gt;In Robotic Systems Integration (DASE7503), my teammates and I worked on a wheeled logistics robot. The challenge was to move four racks in sequence within three minutes. I was particularly interested in the handoffs between navigation, alignment and lifting.&lt;/p&gt;
+&lt;p&gt;For example, the robot may have reached a rack while its wheels are still moving. When is it safe to lift? What should happen if alignment fails? We used a ROS 2 state machine to coordinate the sequence, defined how each module reports success or failure and tested the order of operations with simulated modules.&lt;/p&gt;
+&lt;h2 id=&#34;what-i-work-on&#34;&gt;What I work on
 &lt;/h2&gt;&lt;ul&gt;
-&lt;li&gt;&lt;a class=&#34;link&#34; href=&#34;https://sxttrt.github.io/p/competition-dian/&#34; &gt;Autonomous vehicle&lt;/a&gt; · Provincial First Prize, 2024 NUEDC&lt;/li&gt;
-&lt;li&gt;&lt;a class=&#34;link&#34; href=&#34;https://sxttrt.github.io/p/competition-mei/&#34; &gt;Sustainable tourism&lt;/a&gt; · Honorable Mention, 2025 MCM&lt;/li&gt;
-&lt;li&gt;&lt;a class=&#34;link&#34; href=&#34;https://sxttrt.github.io/p/googoltech-internship/&#34; &gt;PCB drilling and motion control&lt;/a&gt; · Googoltech internship&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Robot vision and grasping.&lt;/strong&gt; I use Python and OpenCV for image processing. On a &lt;a class=&#34;link&#34; href=&#34;https://sxttrt.github.io/p/ur-robot/&#34; &gt;voice-controlled collaborative arm&lt;/a&gt;, I connected object detection to grasp pose estimation.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Modeling and motion control.&lt;/strong&gt; I use MATLAB and Simulink to identify models from measurements and tune controllers, then compare the predictions with the response of a &lt;a class=&#34;link&#34; href=&#34;https://sxttrt.github.io/p/four-wheel-car-modeling/&#34; &gt;four-wheel car&lt;/a&gt;.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Mechatronics.&lt;/strong&gt; I use SolidWorks for mechanical design and bring mechanisms, sensors and embedded controllers together on hardware. Our &lt;a class=&#34;link&#34; href=&#34;https://sxttrt.github.io/p/competition-dian/&#34; &gt;autonomous car&lt;/a&gt; won a provincial first prize in Guangdong in 2024.&lt;/li&gt;
 &lt;/ul&gt;
-&lt;h2 id=&#34;contact&#34;&gt;Contact
-&lt;/h2&gt;&lt;p&gt;&lt;a class=&#34;link&#34; href=&#34;mailto:u3684333@connect.hku.hk&#34; &gt;u3684333@connect.hku.hk&lt;/a&gt; · &lt;a class=&#34;link&#34; href=&#34;mailto:12212708@mail.sustech.edu.cn&#34; &gt;12212708@mail.sustech.edu.cn&lt;/a&gt; · &lt;a class=&#34;link&#34; href=&#34;https://github.com/sxttrt&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
-    &gt;GitHub&lt;/a&gt; · &lt;a class=&#34;link&#34; href=&#34;https://space.bilibili.com/499786362&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
-    &gt;Bilibili&lt;/a&gt;&lt;/p&gt;
+&lt;h2 id=&#34;languages-and-contact&#34;&gt;Languages and contact
+&lt;/h2&gt;&lt;p&gt;I speak &lt;strong&gt;Mandarin, Cantonese and English&lt;/strong&gt;. I’m always happy to talk about robotic grasping, motion control or a problem you’ve run into while testing hardware.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;HKU&lt;/strong&gt; · &lt;a class=&#34;link&#34; href=&#34;mailto:u3684333@connect.hku.hk&#34; &gt;u3684333@connect.hku.hk&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;SUSTech&lt;/strong&gt; · &lt;a class=&#34;link&#34; href=&#34;mailto:12212708@mail.sustech.edu.cn&#34; &gt;12212708@mail.sustech.edu.cn&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a class=&#34;link&#34; href=&#34;https://github.com/sxttrt&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;Code on GitHub&lt;/a&gt; · &lt;a class=&#34;link&#34; href=&#34;https://space.bilibili.com/499786362&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;Project videos on Bilibili&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
 </description>
         </item>
         <item>

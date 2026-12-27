@@ -18,37 +18,37 @@
 <p id="matches" role="status"></p>
 <div id="hits">
 
-<a href="/p/assembly/" data-text="UR5 · MLLM · SAM 3 ">Planning robotic assembly across part variants</a>
+<a href="/p/assembly/" data-text="UR5 · MLLM · SAM 3 How can a robot grasp a part without blocking assembly? Undergraduate thesis A gripper can hold a part securely and still get in the way when the part reaches its base. I combined measurements from STL models with multimodal reasoning to choose where to grip and what to avoid, then tested the plan on a UR5 arm.">Planning robotic assembly across part variants with a multimodal model</a>
 
 
-<a href="/p/googoltech-internship/" data-text="Googoltech ">Googoltech Internship Report: Development of a PCB Drilling Machine System Based on Motion Control Technology</a>
+<a href="/p/googoltech-internship/" data-text="Googoltech Motion control for PCB drilling Googoltech internship Before each hole, the table has to reach its target and the drill has to feed and retract in sequence. I tuned the servos, connected the motion hardware over EtherCAT and programmed the sequence in Structured Text.">Googoltech Internship Report: Development of a PCB Drilling Machine System Based on Motion Control Technology</a>
 
 
-<a href="/p/rl-control-project/" data-text="PPO · Isaac Gym ">RL-based Inverted Pendulum Control and Bipedal Robot System Construction</a>
+<a href="/p/rl-control-project/" data-text="PPO · Isaac Gym Balancing a pendulum and teaching a biped to walk Motion control We compared a model-based LQR controller with REINFORCE on an inverted pendulum. For bipedal walking, we trained a PPO policy to track speed and maintain posture on flat and uneven ground.">RL-based Inverted Pendulum Control and Bipedal Robot System Construction</a>
 
 
-<a href="/p/llm-uav-custom-design/" data-text="Flight control · 3D printing ">Customized Design and Manufacturing of Multi-rotor UAVs Based on Large Language Models</a>
+<a href="/p/llm-uav-custom-design/" data-text="Flight control · 3D printing Modular multirotor aircraft Research What can stay the same when the airframe changes? We packaged the motors, drives and flight controllers into reusable modules, then tested how well the controllers worked together in flight.">Customized Design and Manufacturing of Multi-rotor UAVs Based on Large Language Models</a>
 
 
-<a href="/p/painting-robot/" data-text="Kinova Gen3 Lite · Force control ">Painting Robot System Based on the Kinova Gen3-lite Robotic Arm</a>
+<a href="/p/painting-robot/" data-text="Kinova Gen3 Lite · Force control From image contours to pen strokes Robotics Short, disconnected edges make a robot lift its pen repeatedly. We extracted contours with OpenCV, merged and simplified the paths, mapped them onto paper and controlled the arm through ROS and the Kortex SDK.">Painting Robot System Based on the Kinova Gen3-lite Robotic Arm</a>
 
 
-<a href="/p/competition-mei/" data-text="MCM · Juneau ">2025 MCM Problem B: Sustainable Tourism Modeling (Honorable Mention)</a>
+<a href="/p/competition-mei/" data-text="MCM · Juneau Balancing tourism and conservation Mathematical modeling More visitors bring Juneau revenue but also put pressure on infrastructure and glaciers. We modeled these trade-offs, then examined how taxes and capacity might redistribute visitors across four Hawaiian islands.">2025 MCM Problem B: Sustainable Tourism Modeling (Honorable Mention)</a>
 
 
-<a href="/p/ur-robot/" data-text="YOLOv8 · GRCNN ">Design and Implementation of a Voice-Controlled Collaborative Robot System</a>
+<a href="/p/ur-robot/" data-text="YOLOv8 · GRCNN Picking up tools by voice command Robotics Which tool did the speaker ask for? Where is it on the bench? At what angle should the gripper approach? I used dynamic time warping to match spoken commands, YOLOv8 to locate the tool and GRCNN to estimate a grasp within that region.">Design and Implementation of a Voice-Controlled Collaborative Robot System</a>
 
 
-<a href="/p/gomoku-recognition/" data-text="Hough transform ">Gomoku Recognition and Prediction System Based on Traditional Image Processing</a>
+<a href="/p/gomoku-recognition/" data-text="Hough transform Reading a Gomoku board and suggesting a move Computer vision Hand-drawn grids can have curved lines and uneven spacing. We processed printed and hand-drawn boards separately, mapped the stones to a common grid and used the board state to check for a win or suggest a move.">Gomoku Recognition and Prediction System Based on Traditional Image Processing</a>
 
 
-<a href="/p/competition-dian/" data-text="MSPM0 · PID ">2024 NUEDC Problem H: Autonomous Driving Vehicle (Provincial First Prize)</a>
+<a href="/p/competition-dian/" data-text="MSPM0 · PID An autonomous car for marked and unmarked paths Electronics competition The car had to follow curved lines and cross straight stretches without markings. We divided the route into driving, turning and stopping states, used sensor readings to switch between them and corrected the heading by varying wheel speeds.">2024 NUEDC Problem H: Autonomous Driving Vehicle (Provincial First Prize)</a>
 
 
-<a href="/p/ai-research/" data-text="PCA · MLP ">Research on Classification and Image Processing Based on Traditional Machine Learning Algorithms</a>
+<a href="/p/ai-research/" data-text="PCA · MLP Image reconstruction and classification Machine learning I explored hard and soft clustering on seed measurements, compared PCA and linear autoencoders on image reconstruction, and used an X-shaped dataset to test the limits of linear classification.">Research on Classification and Image Processing Based on Traditional Machine Learning Algorithms</a>
 
 
-<a href="/p/four-wheel-car-modeling/" data-text="Simulink · PI ">Motion Control System Design for a Four-wheel Car Based on Experimental Identification and Simulation</a>
+<a href="/p/four-wheel-car-modeling/" data-text="Simulink · PI Modeling and controlling a four-wheel car Motion control I recorded wheel speed over time at several input levels and used the response curves to identify a motor model. After tuning the controller in Simulink, I deployed it to an Arduino to compare rise time and steady-state error on the car.">Motion Control System Design for a Four-wheel Car Based on Experimental Identification and Simulation</a>
 </div>
 <script>
 const q=document.querySelector('#q'),items=Array.from(document.querySelectorAll('#hits a'));

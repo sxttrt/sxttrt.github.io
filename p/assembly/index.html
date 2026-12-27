@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Planning robotic assembly across part variants · Chengtao Liu</title>
-<meta name="description" content="An undergraduate thesis on turning STL geometry into grasp and assembly decisions for a UR5.">
+<title>Planning robotic assembly across part variants with a multimodal model · Chengtao Liu</title>
+<meta name="description" content="How I used STL geometry, visual segmentation and gripper constraints to plan and test an assembly on a UR5 robot.">
 <link rel="canonical" href="https://sxttrt.github.io/p/assembly/">
 <link rel="alternate" hreflang="en" href="https://sxttrt.github.io/p/assembly/"><link rel="alternate" hreflang="zh-cn" href="https://sxttrt.github.io/zh-cn/p/assembly/">
 
@@ -16,7 +16,7 @@
 <nav class="top"><a href="/#work">← Projects</a>
 <a href="/zh-cn/p/assembly/">简体中文</a></nav>
 <main class="paper" id="start">
-<small class="badge">Robotics</small><time><svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-calendar-time" width="56" height="56" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<small class="badge">Undergraduate thesis</small><time><svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-calendar-time" width="56" height="56" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
   <path stroke="none" d="M0 0h24v24H0z"/>
   <path d="M11.795 21h-6.795a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v4" />
   <circle cx="18" cy="18" r="4" />
@@ -25,25 +25,101 @@
   <path d="M3 11h16" />
   <path d="M18 16.496v1.504l1 1" />
 </svg>2026.05</time>
-<h1>Planning robotic assembly across part variants</h1>
-<div class="abstract"><a href="/assembly/placement.png" class="photo"><img src="/assembly/placement.png" alt="Planning robotic assembly across part variants"></a>
-<p>An undergraduate thesis on turning STL geometry into grasp and assembly decisions for a UR5.</p></div>
-
+<h1>Planning robotic assembly across part variants with a multimodal model</h1>
+<div class="abstract"><a href="/assembly/placement.png" class="photo"><img src="/assembly/placement.png" alt="Planning robotic assembly across part variants with a multimodal model"></a>
+<p>A gripper can hold a part securely and still get in the way when the part reaches its base. I combined measurements from STL models with multimodal reasoning to choose where to grip and what to avoid, then tested the plan on a UR5 arm.</p></div>
+<dl><dt>My role</dt><dd>I connected geometry extraction, visual segmentation and gripper constraints to the UR5 assembly workflow.</dd><dt>Result</dt><dd>In a physical trial with 2 mm of assembly tolerance, the arm picked up and seated a power module while avoiding the motor and wiring.</dd></dl>
 
 <div id="chapters"><section class="article-content">
     
     
-    <h2 id="a-stable-grasp-can-block-assembly">A stable grasp can block assembly
-</h2><p>A gripper can hold a part securely while its fingers cover the mating surface. My undergraduate thesis explored how to reserve clearance for assembly before picking up a new part.</p>
-<h2 id="from-a-model-to-a-grasp">From a model to a grasp
-</h2><ol>
-<li><strong>Measure the part.</strong> Slice the STL model dynamically, record feature locations and dimensions in JSON, and render depth projections from three directions.</li>
-<li><strong>Identify mating features.</strong> A multimodal model interprets the views alongside the measurements. Computing dimensions from geometry reduces the need to infer distances from images.</li>
-<li><strong>Check clearance.</strong> Use the physical dimensions of the gripper to constrain the grasp pose, identify regions to avoid and generate segmentation prompts for SAM 3.</li>
-<li><strong>Test on hardware.</strong> Locate the part with the segmentation mask and execute the assembly on a UR5 arm. The test task allowed 2 mm of tolerance.</li>
-</ol>
-<h2 id="limits-of-the-test">Limits of the test
-</h2><p>The 2 mm figure describes the tolerance of this particular assembly. Evaluating reliability across a wider range of parts would require more trials and consideration of properties such as material and friction.</p>
+    <h2 id="when-a-stable-grasp-gets-in-the-way">When a stable grasp gets in the way
+</h2><p>A multirotor power module combines a motor, wiring and thin walls in a small space. Gripping the wiring could damage it. Gripping a mating surface creates a different problem. The fingers can block the last few millimeters of travel as the module descends onto the base.</p>
+<p><img src="/assembly/module.png"
+	
+	
+	
+	loading="lazy"
+	
+		alt="The physical power module beside its CAD model"
+	
+	
+></p>
+<p>I brought those clearance requirements into the grasp decision. The system first finds candidate contact surfaces in the design model, then adapts the motion to the location of the physical part on the bench. For a new part, it can read a new model and camera image without first collecting a labeled training set for that part.</p>
+<h2 id="why-grip-along-the-long-edges">Why grip along the long edges?
+</h2><p>I started with the pose at the end of the operation. When the module sits on the red base, its underside must be clear and the gripper needs space on both sides to open. The center of the outline in a top view tells us little about whether the fingers will hit the motor on the way down.</p>
+<p>I excluded the electrical and mechanical components that needed protection and the surfaces that had to mate. I then checked whether the fingers would fit on the remaining faces. On this module, gripping along the long edges left the interface exposed. A gear or a bracket with mounting holes would require a fresh assessment of which surfaces matter for assembly.</p>
+<h2 id="testing-feature-recognition">Testing feature recognition
+</h2><p>I sampled ten parts from each of three levels of geometric complexity. A part can have several holes, slots or protrusions, so the counts below refer to features. The valid match count includes a penalty for features the model reported that were absent from the part.</p>
+<div class="table-wrapper"><table>
+<thead>
+<tr>
+<th style="text-align:left">Complexity</th>
+<th style="text-align:right">Valid matches / annotated features</th>
+<th style="text-align:right">Match rate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">Easy</td>
+<td style="text-align:right">29 / 29</td>
+<td style="text-align:right">100%</td>
+</tr>
+<tr>
+<td style="text-align:left">Medium</td>
+<td style="text-align:right">25 / 31</td>
+<td style="text-align:right">80.65%</td>
+</tr>
+<tr>
+<td style="text-align:left">Hard</td>
+<td style="text-align:right">27 / 33</td>
+<td style="text-align:right">81.82%</td>
+</tr>
+</tbody>
+</table></div>
+<p>On the hardest set, the root mean square error in feature center position was <strong>2.5724 mm</strong> with geometric measurements and <strong>47.0564 mm</strong> with images alone. This comparison measures how accurately the system recovered positions from a digital model.</p>
+<p>Both the medium and hard sets fell six valid matches short of their annotated totals. The hard set had more annotated features, which accounts for its slightly higher percentage. Ten parts per group give little reason to conclude that the system finds more complex parts easier.</p>
+<h2 id="from-the-workbench-to-the-base">From the workbench to the base
+</h2><p>I tested physical assembly separately. The UR5 grasped the long edges of the module, located the red base again and seated the module. <strong>The task allowed 2 mm of assembly tolerance.</strong> One successful demonstration cannot establish a production success rate.</p>
+<p>The two measurements refer to different stages. The feature center errors describe positions extracted from the digital model. During placement, the camera also observes the actual base on the workbench. The model error alone cannot tell us where the gripper will end up.</p>
+<h2 id="combining-geometry-and-visual-reasoning">Combining geometry and visual reasoning
+</h2><p>A model can recognize a gear from a projection yet misjudge the center or diameter of its bore. I sliced the STL mesh dynamically, recorded feature positions and dimensions in JSON and generated depth projections from three directions.</p>
+<p><img src="/assembly/gear.png"
+	
+	
+	
+	loading="lazy"
+	
+		alt="Depth projection of a gear with the central bore marked"
+	
+	
+></p>
+<p>The multimodal model uses both inputs to interpret what each feature does. If a mating part needs the central bore, the grasp should leave it clear. The cross sections supply the measurements, while the projections show how the features relate in space.</p>
+<h2 id="locating-the-physical-part">Locating the physical part
+</h2><p>The grasp decision depends on the gripper opening, finger width and the areas that must remain clear during placement. The system uses these constraints to propose a grasp pose and generate prompts for SAM 3.</p>
+<p><img src="/assembly/mask.png"
+	
+	
+	
+	loading="lazy"
+	
+		alt="A pink segmentation mask over the target part"
+	
+	
+></p>
+<p>I first checked mask coverage in simulated images, then moved to camera views of the workbench. Picking up the module changes the scene, so the system locates the base again before placing the module.</p>
+<p><img src="/assembly/target.png"
+	
+	
+	
+	loading="lazy"
+	
+		alt="The assembly base located in the robot camera view"
+	
+	
+></p>
+<h2 id="limits-and-next-steps">Limits and next steps
+</h2><p>Geometry helps rule out obvious collisions. It tells us less about friction, stiffness or how a cable will bend. I would next repeat the assembly with different materials and starting poses, recording recognition failures, slips and placement collisions separately to see which stage limits reliability.</p>
 
 </section>
 </div>

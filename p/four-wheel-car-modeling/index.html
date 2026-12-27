@@ -16,7 +16,7 @@
 <nav class="top"><a href="/#work">← Projects</a>
 <a href="/zh-cn/p/four-wheel-car-modeling/">简体中文</a></nav>
 <main class="paper" id="start">
-<small class="badge">Control</small><time><svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-calendar-time" width="56" height="56" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<small class="badge">Motion control</small><time><svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-calendar-time" width="56" height="56" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
   <path stroke="none" d="M0 0h24v24H0z"/>
   <path d="M11.795 21h-6.795a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v4" />
   <circle cx="18" cy="18" r="4" />
@@ -25,10 +25,10 @@
   <path d="M3 11h16" />
   <path d="M18 16.496v1.504l1 1" />
 </svg>2024.06</time>
-<h1>Motion Control System Design for a Four-wheel Car Based on Experimental Identification and Simulation</h1>
+<h1>Modeling and controlling a four-wheel car</h1>
 <div class="abstract"><a href="/four-wheel-car/fengmian.png" class="photo"><img src="/four-wheel-car/fengmian.png" alt="Motion Control System Design for a Four-wheel Car Based on Experimental Identification and Simulation"></a>
-<p>A comprehensive record of the four-wheel car experimental modeling project, featuring open-loop system construction, second-order transfer function identification, Simulink simulation, and Arduino PID closed-loop deployment.</p></div>
-
+<p>I recorded wheel speed over time at several input levels and used the response curves to identify a motor model. After tuning the controller in Simulink, I deployed it to an Arduino to compare rise time and steady-state error on the car.</p></div>
+<dl><dt>My role</dt><dd>I collected open-loop measurements, identified the model and implemented the controller.</dd><dt>Result</dt><dd>I compared simulated and measured responses to evaluate closed-loop speed control.</dd></dl>
 
 <div id="chapters"><section class="article-content">
     
