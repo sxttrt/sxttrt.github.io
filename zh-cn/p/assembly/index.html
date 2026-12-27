@@ -5,22 +5,31 @@
 <meta name="description" content="从 STL 模型测量到 UR5 实机装配，研究夹爪如何避开电机、线路和装配接触面。">
 <link rel="canonical" href="https://sxttrt.github.io/zh-cn/p/assembly/">
 <link rel="alternate" hreflang="en" href="https://sxttrt.github.io/p/assembly/"><link rel="alternate" hreflang="zh-cn" href="https://sxttrt.github.io/zh-cn/p/assembly/">
-<link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/folio.css">
+<link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/folio.css?v=3">
 </head><body>
 
 
 
 
-<div class="reader">
+<div class="reader" data-group="Robotics">
 <nav class="top"><a href="/zh-cn/#work">← 全部项目</a>
 <a href="/p/assembly/">English</a></nav>
 <main class="paper" id="start">
-<small>毕业设计 · 2026.05</small>
+<small class="badge">毕业设计</small><time><svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-calendar-time" width="56" height="56" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <path d="M11.795 21h-6.795a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v4" />
+  <circle cx="18" cy="18" r="4" />
+  <path d="M15 3v4" />
+  <path d="M7 3v4" />
+  <path d="M3 11h16" />
+  <path d="M18 16.496v1.504l1 1" />
+</svg>2026.05</time>
 <h1>基于多模态大模型的多变种零件装配决策系统研究</h1>
-<a href="/assembly/placement.png" class="photo"><img src="/assembly/placement.png" alt="基于多模态大模型的多变种零件装配决策系统研究"></a>
+<div class="abstract"><a href="/assembly/placement.png" class="photo"><img src="/assembly/placement.png" alt="基于多模态大模型的多变种零件装配决策系统研究"></a>
+<p>面对不同形状的零件，我让模型判断哪些面适合夹持，再用 STL 切片得到的尺寸检查手指能否避开配合面。实验分两步，先在 30 个零件上核对几何特征，再用 UR5 把动力模块装到无人机基座上。</p></div>
 <dl><dt>我的工作</dt><dd>我把 STL 几何测量、视觉分割和夹爪约束接入 UR5 装配流程。</dd><dt>项目结果</dt><dd>在装配容差为 2 mm 的实机测试中，机械臂避开电机和线路，完成了动力模块的抓取与放置。</dd></dl>
 
-<div id="chapters" data-open="2"><section class="article-content">
+<div id="chapters"><section class="article-content">
     
     
     <h2 id="为什么抓稳了还可能装不进去">为什么抓稳了还可能装不进去？
@@ -36,6 +45,9 @@
 	
 ></p>
 <p>我把装配时需要留空的区域提前纳入抓取决策。系统先从设计模型找出可夹持的面，再根据实物在工作台上的位置调整动作。这样，换一个零件时，可以重新读取模型和图像，不必先为它标注一套训练数据。</p>
+<h2 id="夹爪为什么要沿长边抓取">夹爪为什么要沿长边抓取？
+</h2><p>选择抓取点时，我从放置结束的姿态倒推。动力模块落到红色基座上时，底部的配合区域要完全露出来，两侧还要留出夹爪张开的空间。只根据俯视图找到外轮廓的中心，无法判断夹爪下探时会不会碰到顶部的电机。</p>
+<p>我先把机电部件和配合区域排除，再检查剩余表面能否容纳手指。对这次测试的动力模块，沿长边夹持能让夹爪避开需要贴合的部位。换成齿轮或带孔的支架，还要重新判断哪些面承担装配功能。</p>
 <h2 id="识别实验与实机结果">识别实验与实机结果
 </h2><p>我按几何复杂度分三组，每组抽取 10 个零件。一个零件可以有多个孔、槽或凸起，因此这里按特征数统计。有效匹配数已经扣除了模型凭空给出的特征。</p>
 <div class="table-wrapper"><table>
@@ -65,7 +77,10 @@
 </tbody>
 </table></div>
 <p>在复杂组，加入几何数据后，特征中心定位的均方根误差为 <strong>2.5724 mm</strong>，纯视觉方案为 <strong>47.0564 mm</strong>。这项比较衡量的是从模型中提取几何位置的误差。</p>
-<p>实机测试单独进行。UR5 夹住动力模块长边后，重新定位红色基座，随后完成放置。<strong>2 mm 是这次任务允许的装配偏差</strong>。一次成功的演示还不能说明批量装配的成功率。</p>
+<p>从表里还可以看到，中等组和复杂组都比标注数少了 6 个有效匹配。复杂组的百分比略高，是因为它包含更多标注特征。仅凭这两组各 10 个零件的结果，还不能判断系统处理复杂零件更容易。</p>
+<h2 id="从工作台到基座">从工作台到基座
+</h2><p>实机测试单独进行。UR5 夹住动力模块长边后，重新定位红色基座，随后完成放置。<strong>2 mm 是这次任务允许的装配偏差</strong>。一次成功的演示还不能说明批量装配的成功率。</p>
+<p>这里有两个不同的坐标问题。上面的定位误差来自数字模型中的特征提取。实机放置时，相机还会观察基座在工作台上的实际位置。仅看数字模型的误差，无法反推出夹爪最终落在什么位置。</p>
 <h2 id="几何测量与模型推理">几何测量与模型推理
 </h2><p>只看投影图，模型能认出齿轮，但容易误判孔中心和直径。我对 STL 网格动态切片，把截面上的特征位置和尺寸写成 JSON，并从三个方向生成深度投影图。</p>
 <p><img src="/assembly/gear.png"
@@ -108,8 +123,17 @@
 </section>
 </div>
 </main>
-<aside class="outline"><strong>本文目录</strong><a href="#start">项目概览</a></aside>
+<aside class="outline"><strong><svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-hash" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <line x1="5" y1="9" x2="19" y2="9" />
+  <line x1="5" y1="15" x2="19" y2="15" />
+  <line x1="11" y1="4" x2="7" y2="20" />
+  <line x1="17" y1="4" x2="13" y2="20" />
+</svg>
+
+
+本文目录</strong><a href="#start">项目概览</a></aside>
 </div>
-<script src="/reader.js"></script>
+<script src="/reader.js?v=3"></script>
 
 </body></html>

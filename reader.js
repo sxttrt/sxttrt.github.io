@@ -1,53 +1,44 @@
 const root = document.querySelector('.article-content');
 const toc = document.querySelector('.outline');
-const expanded = Number(document.querySelector('#chapters').dataset.open);
-let current, count = 0;
-for (const node of Array.from(root.childNodes)) {
-  if (node.nodeName === 'H2') {
-    const title = node.textContent.trim().replace(/^[一二三四五六七八九十]+、/, '');
-    const section = document.createElement('details');
-    section.open = count++ < expanded;
-    section.id = node.id || 'section-' + count;
-    const label = document.createElement('summary');
-    label.textContent = title;
-    section.append(label);
-    node.replaceWith(section);
-    current = document.createElement('div');
-    section.append(current);
-    const link = document.createElement('a');
-    link.href = '#' + section.id;
-    link.textContent = title;
-    link.addEventListener('click', () => { section.open = true; });
-    toc.append(link);
-  } else if (current) current.append(node);
+const sections = [...root.querySelectorAll('h2')];
+for (const [i, section] of sections.entries()) {
+  if (!section.id) section.id = 'section-' + i;
+  const link = document.createElement('a');
+  link.href = '#' + section.id;
+  link.textContent = section.textContent.trim().replace(/^[一二三四五六七八九十]+、/, '');
+  toc.append(link);
 }
-function reveal() {
-  const el = document.getElementById(decodeURIComponent(location.hash.slice(1)));
-  if (!el) return;
-  const section = el.closest('details');
-  if (section) section.open = true;
-  el.scrollIntoView();
+const links = [...toc.querySelectorAll('a')];
+const mobile = document.createElement('nav');
+mobile.className = 'jump';
+for (const link of links.slice(1)) mobile.append(link.cloneNode(true));
+document.querySelector('.top').after(mobile);
+function highlight() {
+  let current = 0;
+  sections.forEach((el,i) => { if(el.getBoundingClientRect().top <= 96)current=i+1; });
+  for(const [i,a] of links.entries())a.classList.toggle('current',i===current);
 }
-window.addEventListener('hashchange', reveal);
-if (location.hash) reveal();
+window.addEventListener('scroll',highlight,{passive:true});
+highlight();
 for (const frame of root.querySelectorAll('iframe')) frame.loading='lazy';
-for (const image of root.querySelectorAll('img')) image.loading='lazy';
-for (const video of root.querySelectorAll('video')) {
-  if (document.querySelector('.paper > video')) video.remove();
+for (const image of root.querySelectorAll('img')) {
+  image.loading='lazy';
+  if(!image.closest('a') && image.getAttribute('src')?.startsWith('/')){
+    const a=document.createElement('a');
+    a.href=image.src;
+    a.title=document.documentElement.lang==='zh-cn'?'查看原图':'View full image';
+    image.replaceWith(a);
+    a.append(image);
+  }
+}
+if(document.querySelector('.paper > video')) {
+  for (const video of root.querySelectorAll('video')) video.remove();
 }
 
-const mobile = document.createElement('details');
-mobile.className='mobile-menu';
-const label=document.createElement('summary');
-label.textContent=toc.firstElementChild.textContent;
-mobile.append(label);
-for (const link of toc.querySelectorAll('a')) {
-  const copy=link.cloneNode(true);
-  copy.addEventListener('click', () => {
-    mobile.open=false;
-    const target=document.getElementById(decodeURIComponent(copy.hash.slice(1)));
-    if (target && target.tagName==='DETAILS') target.open=true;
-  });
-  mobile.append(copy);
+for (const table of root.querySelectorAll('table')) {
+  if (table.closest('.table-wrapper')) continue;
+  const wrapper = document.createElement('div');
+  wrapper.className = 'table-wrapper';
+  table.replaceWith(wrapper);
+  wrapper.append(table);
 }
-document.querySelector('.top').after(mobile);

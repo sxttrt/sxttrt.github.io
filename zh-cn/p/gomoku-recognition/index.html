@@ -5,22 +5,31 @@
 <meta name="description" content="五子棋识别与预测系统，含高斯滤波/Canny/霍夫变换识别、HSV棋子分类、棋型分数预测及UI界面开发（兼容标准/手绘棋盘）">
 <link rel="canonical" href="https://sxttrt.github.io/zh-cn/p/gomoku-recognition/">
 <link rel="alternate" hreflang="en" href="https://sxttrt.github.io/p/gomoku-recognition/"><link rel="alternate" hreflang="zh-cn" href="https://sxttrt.github.io/zh-cn/p/gomoku-recognition/">
-<link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/folio.css">
+<link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/folio.css?v=3">
 </head><body>
 
 
 
 
-<div class="reader">
+<div class="reader" data-group="Vision">
 <nav class="top"><a href="/zh-cn/#work">← 全部项目</a>
 <a href="/p/gomoku-recognition/">English</a></nav>
 <main class="paper" id="start">
-<small>计算机视觉 · 2024.12</small>
+<small class="badge">计算机视觉</small><time><svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-calendar-time" width="56" height="56" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <path d="M11.795 21h-6.795a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v4" />
+  <circle cx="18" cy="18" r="4" />
+  <path d="M15 3v4" />
+  <path d="M7 3v4" />
+  <path d="M3 11h16" />
+  <path d="M18 16.496v1.504l1 1" />
+</svg>2024.12</time>
 <h1>五子棋识别与落子预测</h1>
-<a href="/gomoku/%e5%9b%be10.png" class="photo"><img src="/gomoku/%e5%9b%be10.png" alt="基于传统图像处理的五子棋识别与预测系统"></a>
+<div class="abstract"><a href="/gomoku/%e5%9b%be10.png" class="photo"><img src="/gomoku/%e5%9b%be10.png" alt="基于传统图像处理的五子棋识别与预测系统"></a>
+<p>手绘棋盘的线条会弯曲，交点也未必等距。我们分别处理标准棋盘和手绘棋盘，把图像中的棋子映射到统一的行列坐标，再基于棋局判断胜负并标出建议落点。</p></div>
 <dl><dt>我的工作</dt><dd>我担任项目负责人，和团队一起将棋盘定位、棋子分类与落子判断接到同一界面。</dd><dt>项目结果</dt><dd>系统支持标准棋盘和手绘棋盘，能够显示推荐落点并判断胜负。</dd></dl>
 
-<div id="chapters" data-open="0"><section class="article-content">
+<div id="chapters"><section class="article-content">
     
     
     <h2 id="一项目核心信息">一、项目核心信息
@@ -273,8 +282,17 @@
 </section>
 </div>
 </main>
-<aside class="outline"><strong>本文目录</strong><a href="#start">项目概览</a></aside>
+<aside class="outline"><strong><svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-hash" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <line x1="5" y1="9" x2="19" y2="9" />
+  <line x1="5" y1="15" x2="19" y2="15" />
+  <line x1="11" y1="4" x2="7" y2="20" />
+  <line x1="17" y1="4" x2="13" y2="20" />
+</svg>
+
+
+本文目录</strong><a href="#start">项目概览</a></aside>
 </div>
-<script src="/reader.js"></script>
+<script src="/reader.js?v=3"></script>
 
 </body></html>

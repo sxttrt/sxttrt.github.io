@@ -5,22 +5,31 @@
 <meta name="description" content="强化学习项目完整记录，含倒立摆LQR控制与REINFORCE控制、双足机器人PPO训练体系搭建及复杂地形自适应行走">
 <link rel="canonical" href="https://sxttrt.github.io/zh-cn/p/rl-control-project/">
 <link rel="alternate" hreflang="en" href="https://sxttrt.github.io/p/rl-control-project/"><link rel="alternate" hreflang="zh-cn" href="https://sxttrt.github.io/zh-cn/p/rl-control-project/">
-<link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/folio.css">
+<link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/folio.css?v=3">
 </head><body>
 
 
 
 
-<div class="reader">
+<div class="reader" data-group="Control">
 <nav class="top"><a href="/zh-cn/#work">← 全部项目</a>
 <a href="/p/rl-control-project/">English</a></nav>
 <main class="paper" id="start">
-<small>运动控制 · 2025.06</small>
+<small class="badge">运动控制</small><time><svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-calendar-time" width="56" height="56" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <path d="M11.795 21h-6.795a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v4" />
+  <circle cx="18" cy="18" r="4" />
+  <path d="M15 3v4" />
+  <path d="M7 3v4" />
+  <path d="M3 11h16" />
+  <path d="M18 16.496v1.504l1 1" />
+</svg>2025.06</time>
 <h1>倒立摆平衡与双足行走</h1>
-<a href="/RL/%e5%9b%be6.png" class="photo"><img src="/RL/%e5%9b%be6.png" alt="基于强化学习的倒立摆控制与双足机器人系统构建"></a>
+<div class="abstract"><a href="/RL/%e5%9b%be6.png" class="photo"><img src="/RL/%e5%9b%be6.png" alt="基于强化学习的倒立摆控制与双足机器人系统构建"></a>
+<p>倒立摆实验把基于动力学模型的 LQR 和从奖励中学习的 REINFORCE 放在同一个平衡任务里比较。双足部分进一步加入速度跟踪和姿态约束，用 PPO 训练机器人在平地和不规则地形上行走。</p></div>
 <dl><dt>我的工作</dt><dd>我参与了倒立摆控制和双足机器人仿真项目，团队比较了 LQR 和 REINFORCE，并用 PPO 训练步态。</dd><dt>项目结果</dt><dd>完成倒立摆平衡实验和双足行走仿真，记录了不同地形下的表现。</dd></dl>
 
-<div id="chapters" data-open="0"><section class="article-content">
+<div id="chapters"><section class="article-content">
     
     
     <h2 id="一项目核心信息">一、项目核心信息
@@ -431,9 +440,18 @@ $$\text{reward\_stand\_still} = \exp(-(\text{pose\_error} + 0.5\cdot\text{vel\_e
 </section>
 </div>
 </main>
-<aside class="outline"><strong>本文目录</strong><a href="#start">项目概览</a></aside>
+<aside class="outline"><strong><svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-hash" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <line x1="5" y1="9" x2="19" y2="9" />
+  <line x1="5" y1="15" x2="19" y2="15" />
+  <line x1="11" y1="4" x2="7" y2="20" />
+  <line x1="17" y1="4" x2="13" y2="20" />
+</svg>
+
+
+本文目录</strong><a href="#start">项目概览</a></aside>
 </div>
-<script src="/reader.js"></script>
+<script src="/reader.js?v=3"></script>
 
 <script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']]},svg:{fontCache:'local'}}</script>
 <script defer src="/mathjax/tex-svg-full.js"></script>
