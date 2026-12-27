@@ -48,15 +48,21 @@ footer .icon+.icon{margin-left:18px}
 .years a{padding:10px 18px}
 .years a+a{border-top:1px solid var(--line)}
 .reader{width:min(1150px,94%);grid-template-columns:minmax(0,850px) minmax(185px,1fr);gap:22px 32px;margin-top:28px}
+/* Keep the article in the wide column even when cached scripts inject navigation. */
+.reader > .paper{grid-column:1;grid-row:2}
+.reader > .outline{grid-column:2;grid-row:2}
+.reader > .mobile-menu{display:none}
+.reader > .jump{grid-column:1/-1}
 .top{grid-column:1/-1;color:var(--accent);font-size:15px}
 .paper{padding:38px 46px;overflow-wrap:anywhere;min-width:0}
 .paper h1{font-size:clamp(24px,2.45vw,32px);line-height:1.45;margin:12px 0 20px;text-wrap:balance}
 .badge+time{margin-left:16px}
 .abstract{display:flow-root;line-height:1.95}
-.photo{float:right;margin:3px 0 10px 22px;width:30%}
+.abstract > .photo{float:right;margin:3px 0 10px 22px;width:30%}
 .photo img,.paper video{display:block;width:100%;max-height:145px;object-fit:contain;border-radius:8px;background:#eef1f5}
 .paper video{max-height:245px;margin:20px auto;width:min(100%,460px);background:#171e26}
-dl{display:grid;grid-template-columns:4.5em 1fr;gap:12px 10px;margin:18px 0 28px;padding:18px 20px;background:var(--bg);border-radius:10px}
+.paper > .photo{display:block;max-width:245px;margin:0 auto 16px}
+dl{clear:both;display:grid;grid-template-columns:4.5em minmax(0,1fr);gap:12px 10px;margin:18px 0 28px;padding:18px 20px;background:var(--bg);border-radius:10px}
 dt{font-weight:650;color:var(--accent)}
 .outline{max-height:85vh;overflow:auto;padding:20px}
 .outline a{display:block;margin-top:14px;border-left:2px solid var(--line);padding-left:12px;line-height:1.55}
@@ -98,7 +104,7 @@ header{margin-bottom:10px}header h2{font-size:21px}
 .row p{clear:both}footer{font-size:12px}
 .top{margin-bottom:16px}.paper{padding:20px 16px}.paper h1{font-size:23px}
 dl{display:block;padding:12px 14px}dd+dt{margin-top:12px}
-.photo{width:36%;margin:4px 0 5px 12px}
+.abstract > .photo{width:36%;margin:4px 0 5px 12px}
 .article-content h2{font-size:19px;padding-left:10px}
 .article-content img{max-height:190px!important}
 table{font-size:13px}td,th{padding:7px}
