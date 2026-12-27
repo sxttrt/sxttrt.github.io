@@ -13,8 +13,8 @@
         <pubDate>Thu, 05 Feb 2026 00:00:00 +0000</pubDate>
         
         <guid>https://sxttrt.github.io/zh-cn/%E5%85%B3%E4%BA%8E%E6%88%91/</guid>
-        <description>&lt;p&gt;我是&lt;strong&gt;刘承韬（Chengtao Liu）&lt;/strong&gt;，目前在香港大学攻读硕士学位，本科毕业于南方科技大学系统设计与智能制造学院自动化专业。&lt;/p&gt;
-&lt;p&gt;我喜欢做能在真实环境里动起来的机器人。从相机拍到一件物体，到机械臂把它放到指定位置，中间有很多值得琢磨的细节。比如，夹爪明明抓得很稳，为什么到了最后一步，零件却装不进去？&lt;/p&gt;
+        <description>&lt;p&gt;我是&lt;strong&gt;刘承韬（Chengtao Liu）&lt;/strong&gt;，目前在&lt;strong&gt;香港大学&lt;/strong&gt;攻读硕士学位，主要学习机器人感知、运动控制与系统集成。本科就读于南方科技大学系统设计与智能制造学院，专业是自动化。&lt;/p&gt;
+&lt;p&gt;我喜欢从实机实验里找问题。做机器人装配时，有一个细节让我反复琢磨。夹爪明明抓得很稳，为什么到了最后一步，零件却装不进去？&lt;/p&gt;
 &lt;h2 id=&#34;从抓取到装配&#34;&gt;从抓取到装配
 &lt;/h2&gt;&lt;p&gt;这个问题成了我的&lt;a class=&#34;link&#34; href=&#34;https://sxttrt.github.io/zh-cn/p/assembly/&#34; &gt;本科毕业设计&lt;/a&gt;。以动力模块为例，夹爪既要避开电机和线缆，又要给底部的装配面留出空间。我从放置时的姿态往回推，先找出必须留空的区域，再决定从哪一侧抓取。&lt;/p&gt;
 &lt;p&gt;我把 STL 模型的几何测量结果和多视角投影图交给多模态模型，结合夹爪尺寸筛选抓取位置，再用 SAM 3 在相机画面中定位目标。我用 30 个零件测试了特征识别，并在 UR5 机械臂上完成了一次装配容差为 2 mm 的实物验证。&lt;/p&gt;
