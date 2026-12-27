@@ -120,3 +120,7 @@ table{font-size:13px}td,th{padding:7px}
 .article-content mjx-container:not([display]){display:inline-block;max-width:100%;overflow-x:auto;vertical-align:middle}
 .article-content .table-wrapper{overflow-x:auto;max-width:100%}
 @media(prefers-color-scheme:dark){.article-content tr[style*="background"]{color:#25364a}}
+
+@media(max-width:760px){.profile nav{flex-wrap:wrap}.profile nav a{white-space:nowrap}.profile .icon{display:none}}
+.info .article-content li{margin-bottom:.65em}
+@media(max-width:500px){.info .article-content ul{padding-left:1.25em}}

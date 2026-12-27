@@ -2,11 +2,11 @@
 <html lang="zh-cn"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>关于我 · 刘承韬</title>
-<meta name="description" content="刘承韬的机器人、视觉与控制项目">
+<meta name="description" content="刘承韬，香港大学硕士在读，南方科技大学自动化专业毕业。关注机器人感知、运动控制与系统集成。">
 <link rel="canonical" href="https://sxttrt.github.io/zh-cn/%E5%85%B3%E4%BA%8E%E6%88%91/">
 <link rel="alternate" hreflang="en" href="https://sxttrt.github.io/about-me/"><link rel="alternate" hreflang="zh-cn" href="https://sxttrt.github.io/zh-cn/%E5%85%B3%E4%BA%8E%E6%88%91/">
 
-<link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/folio.541966c0f27828e17f517dccca3b575897830a9594189257150f65250b35a8e4.css">
+<link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/folio.fbc95923f8d0232dbfd673b8a45d8e9623d3b31136b539b594f078e2b2159c66.css">
 </head><body>
 
 
@@ -17,20 +17,29 @@
 <section class="article-content">
     
     
-    <p>我是刘承韬，专业背景是南方科技大学自动化。我喜欢把算法放到真实的机器上，看看它在什么地方会失效，再回到设计里找原因。</p>
-<h2 id="我在做什么">我在做什么
-</h2><p>在<a class="link" href="/zh-cn/p/llm-uav-custom-design/" >多旋翼无人机项目</a>里，我负责动力模块的机械结构、电控和飞控开发，也参与了视觉引导装配方案设计和飞行测试。机架可以按需求生成，动力模块却要能适配不同的机架，这是我关心的接口问题。</p>
-<p>我的<a class="link" href="/zh-cn/p/assembly/" >毕业设计</a>把这个问题带到了机械臂上。面对形状不同的零件，系统要判断哪些位置适合抓取、哪里可能发生碰撞，还要把这些判断变成 UR5 能执行的动作。</p>
-<h2 id="竞赛与实践">竞赛与实践
+    <p>我是<strong>刘承韬（Chengtao Liu）</strong>，目前在香港大学攻读硕士学位，本科毕业于南方科技大学系统设计与智能制造学院自动化专业。</p>
+<p>我喜欢做能在真实环境里动起来的机器人。从相机拍到一件物体，到机械臂把它放到指定位置，中间有很多值得琢磨的细节。比如，夹爪明明抓得很稳，为什么到了最后一步，零件却装不进去？</p>
+<h2 id="从抓取到装配">从抓取到装配
+</h2><p>这个问题成了我的<a class="link" href="/zh-cn/p/assembly/" >本科毕业设计</a>。以动力模块为例，夹爪既要避开电机和线缆，又要给底部的装配面留出空间。我从放置时的姿态往回推，先找出必须留空的区域，再决定从哪一侧抓取。</p>
+<p>我把 STL 模型的几何测量结果和多视角投影图交给多模态模型，结合夹爪尺寸筛选抓取位置，再用 SAM 3 在相机画面中定位目标。我用 30 个零件测试了特征识别，并在 UR5 机械臂上完成了一次装配容差为 2 mm 的实物验证。</p>
+<h2 id="在香港大学">在香港大学
+</h2><p>在港大的机器人系统集成课（DASE7503）上，我和队友一起开发轮式物流机器人。任务是在三分钟内按顺序搬运四个货架。对我来说，最有意思的是让导航、对准和升降几个模块配合起来。</p>
+<p>例如，机器人到达货架附近时，底盘可能还没停稳。什么时候能开始升降？如果对准失败，后续动作该怎么处理？我们用 ROS 2 把任务流程写成状态机，约定每个模块何时返回成功、如何报告失败，再用模拟模块验证动作顺序。</p>
+<h2 id="我擅长的工作">我擅长的工作
 </h2><ul>
-<li><a class="link" href="/zh-cn/p/competition-dian/" >自动行驶小车</a> · 2024 年电子设计竞赛省一等奖</li>
-<li><a class="link" href="/zh-cn/p/competition-mei/" >可持续旅游建模</a> · 2025 年美国大学生数学建模竞赛 Honorable Mention</li>
-<li><a class="link" href="/zh-cn/p/googoltech-internship/" >PCB 打孔机运动控制</a> · 固高科技实习</li>
+<li><strong>机器人视觉与抓取</strong>　用 Python 和 OpenCV 处理图像，将目标检测和抓取姿态估计接入<a class="link" href="/zh-cn/p/ur-robot/" >声控协作机械臂</a>。</li>
+<li><strong>建模与运动控制</strong>　用 MATLAB 和 Simulink 从实测数据辨识模型、调整控制器，再回到<a class="link" href="/zh-cn/p/four-wheel-car-modeling/" >四轮小车</a>上对比实际响应。</li>
+<li><strong>机电系统集成</strong>　用 SolidWorks 进行机械设计，结合嵌入式控制与传感器调试，把机构、控制程序和实际动作连起来。我和队友的<a class="link" href="/zh-cn/p/competition-dian/" >自动行驶小车</a>获得了 2024 年电子设计竞赛广东赛区一等奖。</li>
 </ul>
-<h2 id="联系我">联系我
-</h2><p><a class="link" href="mailto:12212708@mail.sustech.edu.cn" >12212708@mail.sustech.edu.cn</a> · <a class="link" href="https://github.com/sxttrt"  target="_blank" rel="noopener"
-    >GitHub</a> · <a class="link" href="https://space.bilibili.com/499786362"  target="_blank" rel="noopener"
-    >Bilibili</a></p>
+<h2 id="语言与联系">语言与联系
+</h2><p>我可以用<strong>普通话、粤语和英语</strong>交流。欢迎和我讨论机器人抓取、运动控制，或分享你在实机调试中遇到的问题。</p>
+<ul>
+<li><strong>香港大学</strong>　<a class="link" href="mailto:u3684333@connect.hku.hk" >u3684333@connect.hku.hk</a></li>
+<li><strong>南方科技大学</strong>　<a class="link" href="mailto:12212708@mail.sustech.edu.cn" >12212708@mail.sustech.edu.cn</a></li>
+<li><a class="link" href="https://github.com/sxttrt"  target="_blank" rel="noopener"
+    >GitHub 代码仓库</a> · <a class="link" href="https://space.bilibili.com/499786362"  target="_blank" rel="noopener"
+    >Bilibili 项目演示</a></li>
+</ul>
 
 </section>
 </main></div></body></html>

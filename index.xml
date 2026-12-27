@@ -32,10 +32,9 @@
         <pubDate>Thu, 05 Feb 2026 00:00:00 +0000</pubDate>
         
         <guid>https://sxttrt.github.io/about-me/</guid>
-        <description>&lt;p&gt;I’m Chengtao Liu. My background is in automation at Southern University of Science and Technology (SUSTech). I like to put algorithms on real machines and use the failures I see to guide the next design.&lt;/p&gt;
+        <description>&lt;p&gt;I’m Chengtao Liu, a master’s student at the University of Hong Kong. My background is in automation at Southern University of Science and Technology (SUSTech). I like to put algorithms on real machines and use the failures I see to guide the next design.&lt;/p&gt;
 &lt;h2 id=&#34;engineering-projects&#34;&gt;Engineering projects
-&lt;/h2&gt;&lt;p&gt;On our &lt;a class=&#34;link&#34; href=&#34;https://sxttrt.github.io/p/llm-uav-custom-design/&#34; &gt;multirotor project&lt;/a&gt;, I built the power modules, including their mechanical structure, electronics and flight control. I also worked on vision-guided assembly and flight testing. The design challenge was to make the modules fit airframes that change with each request.&lt;/p&gt;
-&lt;p&gt;My &lt;a class=&#34;link&#34; href=&#34;https://sxttrt.github.io/p/assembly/&#34; &gt;undergraduate thesis&lt;/a&gt; explored a related problem on a UR5 arm. When the part changes, how can the robot find a grasp that leaves room for assembly?&lt;/p&gt;
+&lt;/h2&gt;&lt;p&gt;My &lt;a class=&#34;link&#34; href=&#34;https://sxttrt.github.io/p/assembly/&#34; &gt;undergraduate thesis&lt;/a&gt; explored a related problem on a UR5 arm. When the part changes, how can the robot find a grasp that leaves room for assembly?&lt;/p&gt;
 &lt;h2 id=&#34;competitions-and-industry&#34;&gt;Competitions and industry
 &lt;/h2&gt;&lt;ul&gt;
 &lt;li&gt;&lt;a class=&#34;link&#34; href=&#34;https://sxttrt.github.io/p/competition-dian/&#34; &gt;Autonomous vehicle&lt;/a&gt; · Provincial First Prize, 2024 NUEDC&lt;/li&gt;
@@ -43,7 +42,7 @@
 &lt;li&gt;&lt;a class=&#34;link&#34; href=&#34;https://sxttrt.github.io/p/googoltech-internship/&#34; &gt;PCB drilling and motion control&lt;/a&gt; · Googoltech internship&lt;/li&gt;
 &lt;/ul&gt;
 &lt;h2 id=&#34;contact&#34;&gt;Contact
-&lt;/h2&gt;&lt;p&gt;&lt;a class=&#34;link&#34; href=&#34;mailto:12212708@mail.sustech.edu.cn&#34; &gt;12212708@mail.sustech.edu.cn&lt;/a&gt; · &lt;a class=&#34;link&#34; href=&#34;https://github.com/sxttrt&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+&lt;/h2&gt;&lt;p&gt;&lt;a class=&#34;link&#34; href=&#34;mailto:u3684333@connect.hku.hk&#34; &gt;u3684333@connect.hku.hk&lt;/a&gt; · &lt;a class=&#34;link&#34; href=&#34;mailto:12212708@mail.sustech.edu.cn&#34; &gt;12212708@mail.sustech.edu.cn&lt;/a&gt; · &lt;a class=&#34;link&#34; href=&#34;https://github.com/sxttrt&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
     &gt;GitHub&lt;/a&gt; · &lt;a class=&#34;link&#34; href=&#34;https://space.bilibili.com/499786362&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
     &gt;Bilibili&lt;/a&gt;&lt;/p&gt;
 </description>
